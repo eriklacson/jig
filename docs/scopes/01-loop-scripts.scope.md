@@ -48,7 +48,7 @@ jig ships working `approve.sh`, `mark-done.sh` and `scope-check.sh` with their t
 | D-3 | Per-scope folders | `VOCABULARY.md`, `harness/README.md`, `harness/loop/README.md`, `harness/plans/template.plan.md`, `.claude/hooks/README.md`, `.claude/loop.md` |
 | D-4 | Rules and scope template | `harness/rules.md` P-1, P-2, P-5, P-6 installed and P-11 added; `docs/scopes/template.scope.md` gets the `OI-1` row |
 | D-5 | Branch naming and entry docs | New `BRANCHING.md`; `AGENTS.md` and `README.md` updated |
-| D-6 | Pre-commit and CI | A `scope-check` hook; CI steps for the harness tests and `scope-check.sh --all` |
+| D-6 | Pre-commit and CI | A `scope-check` hook; a separate workflow `.github/workflows/harness.yaml` that runs the harness tests and `scope-check.sh --all`, so a project can replace `ci.yaml` without losing them |
 
 ## 5. Not in this scope
 
@@ -63,5 +63,4 @@ jig ships working `approve.sh`, `mark-done.sh` and `scope-check.sh` with their t
 
 | ID | Item | Why it is still open | What it blocks |
 |---|---|---|---|
-| OI-3 | Harness steps in jig's CI template | Projects replace `ci.yaml`. The harness steps would be the part they keep. | T-6 |
 | OI-4 | Python requirement | The scripts need `python3` (standard library only). The tests need `pytest`. | T-5 wording |

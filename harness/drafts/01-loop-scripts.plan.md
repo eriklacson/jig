@@ -29,7 +29,7 @@ Do the tasks in order. A task starts only when every task it depends on is `done
 | T-3 | Move the docs to one folder per scope and approval by `approve.sh`: `VOCABULARY.md`, `harness/README.md`, `harness/loop/README.md`, `harness/plans/template.plan.md`, `.claude/hooks/README.md`, `.claude/loop.md`. | T-2 | `bash harness/plans/01-loop-scripts.check.sh T-3` | 3 | todo |
 | T-4 | In `harness/rules.md`, mark P-1, P-2, P-5 and P-6 installed and add P-11. Add the `OI-1` example row to `docs/scopes/template.scope.md`. | T-2 | `bash harness/plans/01-loop-scripts.check.sh T-4` | 3 | todo |
 | T-5 | Add `BRANCHING.md`. In `AGENTS.md`: branch naming, the APPROVE stage with `approve.sh`, the scope rule, and the note that the settings block only the Edit and Write tools. In `README.md`: the built-parts table and the Python requirement. | T-3, T-4 | `bash harness/plans/01-loop-scripts.check.sh T-5` | 3 | todo |
-| T-6 | Add a `scope-check` hook to `.pre-commit-config.yaml`. Add CI steps that install `pytest`, run the harness tests and run `scope-check.sh --all`. | T-5 | `bash harness/plans/01-loop-scripts.check.sh T-6` | 3 | todo |
+| T-6 | Add a `scope-check` hook to `.pre-commit-config.yaml`. Add a separate workflow `.github/workflows/harness.yaml` that installs `pytest`, runs the harness tests and runs `scope-check.sh --all`. Leave `ci.yaml` as the project's own template. | T-5 | `bash harness/plans/01-loop-scripts.check.sh T-6` | 3 | todo |
 | T-7 | Confirm that no CSFLite-specific text arrived in the carried files. | T-6 | `bash harness/plans/01-loop-scripts.check.sh T-7` | 3 | todo |
 
 ## Neutral wording
@@ -74,7 +74,8 @@ See scope §5. Nothing new is built: no `stop-check.sh`, `gate.sh`, Stop hook, t
 
 1. **Remove plan `00-restructure` at this plan's approval** (person, 2026-11-30). When approving, the person deletes `harness/plans/00-restructure.plan.md` and `harness/plans/00-restructure.check.sh`, and changes `harness/plans/CURRENT` from `00-restructure` to `01-loop-scripts`. jig's README already says that plan is removed at its release approval. It also removes the last CSFLite mentions and the failing check C-3.
 2. **Branch `harness/01-loop-scripts`** (person, 2026-11-30). It follows the `<type>/<stub>` pattern of the `BRANCHING.md` this plan carries over.
+3. **Harness checks get their own workflow, `.github/workflows/harness.yaml`** (person, 2026-11-30). Projects replace `ci.yaml` with their own checks. A separate file means they cannot delete the harness checks by accident, and jig's own repo is checked too.
 
 ## Open items for a person
 
-See scope §6: OI-3 CI steps in the template, OI-4 Python requirement.
+See scope §6: OI-4 Python requirement.

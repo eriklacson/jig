@@ -105,7 +105,7 @@ elif task == "T-6":
     pc = read(".pre-commit-config.yaml")
     if "id: scope-check" not in pc or "harness/loop/scope-check.sh --all" not in pc:
         fail("pre-commit has no scope-check hook running scope-check.sh --all")
-    need(".github/workflows/ci.yaml", "pytest", "harness/loop/tests", "harness/loop/scope-check.sh --all")
+    need(".github/workflows/harness.yaml", "pytest", "harness/loop/tests", "harness/loop/scope-check.sh --all")
     r = run("bash", "harness/loop/scope-check.sh", "--all")
     if r.returncode != 0:
         fail("scope-check.sh --all failed:\n" + r.stdout + r.stderr)
