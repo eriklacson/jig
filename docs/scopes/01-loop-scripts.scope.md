@@ -2,7 +2,7 @@
 doc: scope
 scope: 01-loop-scripts
 spec_outcomes: []
-status: draft
+status: ready for plan
 version: 0.1
 date: 2026-11-30
 ---
@@ -11,7 +11,7 @@ date: 2026-11-30
 
 > CSFLite is jig's first project and its pilot. Three CSFLite plans built parts jig lists as unbuilt in eriklacson/jig#6. This scope carries them into jig, without CSFLite-specific content.
 > Source: CSFLite `master`, `harness/`, `BRANCHING.md`, `AGENTS.md` and `docs/scopes/template.scope.md`.
-> Drafted by the agent for a person to review. The person sets `status: ready for plan` when it is accepted.
+> Drafted by the agent. Accepted by a person on 2026-11-30 (`status: ready for plan`).
 
 ## 1. What this scope delivers
 
