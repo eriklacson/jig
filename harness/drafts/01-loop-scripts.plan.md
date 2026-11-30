@@ -73,7 +73,8 @@ See scope §5. Nothing new is built: no `stop-check.sh`, `gate.sh`, Stop hook, t
 ## Decisions
 
 1. **Remove plan `00-restructure` at this plan's approval** (person, 2026-11-30). When approving, the person deletes `harness/plans/00-restructure.plan.md` and `harness/plans/00-restructure.check.sh`, and changes `harness/plans/CURRENT` from `00-restructure` to `01-loop-scripts`. jig's README already says that plan is removed at its release approval. It also removes the last CSFLite mentions and the failing check C-3.
+2. **Branch `harness/01-loop-scripts`** (person, 2026-11-30). It follows the `<type>/<stub>` pattern of the `BRANCHING.md` this plan carries over.
 
 ## Open items for a person
 
-See scope §6: OI-2 branch name, OI-3 CI steps in the template, OI-4 Python requirement.
+See scope §6: OI-3 CI steps in the template, OI-4 Python requirement.

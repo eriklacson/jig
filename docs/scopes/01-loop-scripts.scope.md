@@ -63,6 +63,5 @@ jig ships working `approve.sh`, `mark-done.sh` and `scope-check.sh` with their t
 
 | ID | Item | Why it is still open | What it blocks |
 |---|---|---|---|
-| OI-2 | Branch name | `harness/01-loop-scripts` follows the carried `BRANCHING.md`. The session branch is `claude/vibrant-ptolemy-f6hmgf`. | Push and PR |
 | OI-3 | Harness steps in jig's CI template | Projects replace `ci.yaml`. The harness steps would be the part they keep. | T-6 |
 | OI-4 | Python requirement | The scripts need `python3` (standard library only). The tests need `pytest`. | T-5 wording |
