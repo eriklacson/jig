@@ -70,6 +70,10 @@ jig itself has no ruleset. The process rules in `harness/rules.md` apply.
 
 See scope §5. Nothing new is built: no `stop-check.sh`, `gate.sh`, Stop hook, tests hash, log or slot.
 
+## Decisions
+
+1. **Remove plan `00-restructure` at this plan's approval** (person, 2026-11-30). When approving, the person deletes `harness/plans/00-restructure.plan.md` and `harness/plans/00-restructure.check.sh`, and changes `harness/plans/CURRENT` from `00-restructure` to `01-loop-scripts`. jig's README already says that plan is removed at its release approval. It also removes the last CSFLite mentions and the failing check C-3.
+
 ## Open items for a person
 
-See scope §6: OI-1 remove `00-restructure`, OI-2 branch name, OI-3 CI steps in the template, OI-4 Python requirement.
+See scope §6: OI-2 branch name, OI-3 CI steps in the template, OI-4 Python requirement.
