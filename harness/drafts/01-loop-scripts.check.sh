@@ -99,7 +99,7 @@ elif task == "T-4":
 elif task == "T-5":
     need("BRANCHING.md", "<type>/<stub>", "harness/<stub>")
     need("AGENTS.md", "BRANCHING.md", "harness/loop/approve.sh", "harness/loop/scope-check.sh", "Edit and Write")
-    need("README.md", "approve.sh", "python3")
+    need("README.md", "approve.sh", "python3", "3.10")
 
 elif task == "T-6":
     pc = read(".pre-commit-config.yaml")
