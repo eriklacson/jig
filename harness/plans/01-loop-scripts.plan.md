@@ -1,7 +1,7 @@
 ---
 plan: 01-loop-scripts
 scope_doc: docs/scopes/01-loop-scripts.scope.md
-status: draft
+status: approved
 round_limit: 3
 ---
 
