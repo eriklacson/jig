@@ -1,0 +1,12 @@
+# System-wide checks for plan 01-loop-scripts. Run every round.
+# gate.sh is not built yet, so run these by hand. Set PYTHON to a Python with pytest if needed.
+gate:
+  - id: G-1
+    what: Harness tests pass
+    command: "${PYTHON:-python3} -m pytest -q harness/loop/tests"
+  - id: G-2
+    what: Every scope in jig passes the scope check
+    command: "bash harness/loop/scope-check.sh --all"
+  - id: G-3
+    what: No CSFLite-specific text in the carried files
+    command: "bash harness/plans/01-loop-scripts.check.sh T-7"

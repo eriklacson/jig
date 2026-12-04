@@ -9,7 +9,7 @@ jig is an SDLC harness for coding agents. An SDLC (software development life cyc
 1. `VOCABULARY.md` lists the terms used in this repo. Use them as defined there.
 2. `docs/<project>.spec.md` says what the project is for. The `ruleset:` field in its frontmatter names the rules the project follows. A project with no ruleset names its own standards record there.
 3. `rulesets/<ruleset>/README.md` describes those rules. If the project has no ruleset, read its standards record instead.
-4. `harness/plans/CURRENT` holds the stub of the scope you are working on. Its plan is `harness/plans/<stub>.plan.md`. If `CURRENT` is missing, no plan is approved yet.
+4. `harness/plans/CURRENT` holds the stub of the scope you are working on. Its plan is `harness/plans/<stub>/<stub>.plan.md`. If `CURRENT` is missing, no plan is approved yet.
 
 ## How work moves
 
@@ -20,13 +20,15 @@ Every scope goes through the same six stages.
 | Stage | What happens | Who decides it is done |
 |---|---|---|
 | READ | You load the files above, the scope in `docs/scopes/`, and the build records it covers. | You |
-| PLAN | You draft `harness/drafts/<stub>.plan.md` (the tasks in order), `<stub>.check.sh` (the check for each task) and `<stub>.gate.yaml`. | You draft them |
-| APPROVE | A person approves the plan and moves the three files into `harness/plans/`. From then on, you cannot edit them. | A person |
+| PLAN | You draft `harness/drafts/<stub>/<stub>.plan.md` (the tasks in order), `<stub>.check.sh` (the check for each task) and `<stub>.gate.yaml`, in one folder. | You draft them |
+| APPROVE | A person runs `harness/loop/approve.sh <stub>`. It checks the plan's scope, moves `harness/drafts/<stub>/` to `harness/plans/<stub>/`, writes the approval hash and sets `CURRENT`. From then on, you cannot edit those files. | A person |
 | IMPLEMENT | You work through the tasks in order. | The checks |
 | VERIFY | Each task's check runs. You report its real output. | The checks |
 | REPORT | A person audits the rows the scope covered, compares them with the build records, and approves the release. | A person |
 
 Start in plan mode if your tool has one. Never skip PLAN. Never start IMPLEMENT before a person approves the plan.
+
+Every scope follows `docs/scopes/template.scope.md`, and every plan names its scope as `scope_doc`. `harness/loop/scope-check.sh` checks a scope's structure. `approve.sh` refuses a plan whose scope is missing, is the template itself, fails that check, or is not marked `status: ready for plan`.
 
 ## Tasks
 
@@ -64,7 +66,13 @@ Two files hold the rules. Each rule is tied to a check you cannot change.
 
 This file holds no rules of either kind beyond what is above.
 
-The mechanism that ties rules to checks (the slot) is not built yet. Until it is, treat both rule files as guidance, not as enforced checks.
+Some process rules are already tied to working checks: `harness/rules.md` marks them `installed`. The mechanism that ties every rule to a check (the slot) is not built yet. Until it is, treat the other rules as guidance, not as enforced checks.
+
+The tool settings in `.claude/settings.json` block the Edit and Write tools on `harness/plans/`. A shell command can still write there, but `mark-done.sh` then refuses to run, because the plan no longer matches its approval hash.
+
+## Branch naming
+
+Follow `BRANCHING.md`. In short: name every branch `<type>/<stub>`, where the type is `feat`, `doc`, `fix`, `harness` or `refactor`. The stub matches the plan or scope stub where one exists. One plan stays on one branch.
 
 ## File names
 

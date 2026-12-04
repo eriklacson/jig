@@ -57,6 +57,7 @@ Two rulesets ship with jig. `neutral` holds plain engineering rules and is the r
 AGENTS.md            instructions for any AI agent
 CLAUDE.md            loads AGENTS.md into Claude Code
 VOCABULARY.md        the terms used in this repo
+BRANCHING.md         how branches are named
 docs/                the spec, the five records, the scopes and the decision records
 harness/             drafts, approved plans, and the scripts that hold the loop to the checks
 rulesets/            neutral, lean-security
@@ -75,6 +76,8 @@ Every file the process produces is named `<stub>.<type>.<extension>`, for exampl
 
 ## Start a project
 
+You need `python3` 3.10 or later for the harness scripts. They use the standard library only. You need `pytest` only to run the harness tests.
+
 1. On GitHub, choose **Use this template** on the jig repo to create your project repo. Clone it and run `./setup.sh`.
 2. Copy `docs/template.spec.md` to `docs/<project>.spec.md` and fill it in. Set `ruleset:` in its frontmatter.
 3. Copy each record template (`docs/template.architecture.md` and the rest) to `build.<record>.md`. For an existing codebase, also copy it to `audit.<record>.md`.
@@ -85,8 +88,10 @@ Every file the process produces is named `<stub>.<type>.<extension>`, for exampl
 
 GitHub cannot merge a template into a repo that already exists. So you copy the files in by hand.
 
+You need `python3` 3.10 or later for the harness scripts. They use the standard library only. You need `pytest` only to run the harness tests.
+
 1. Clone jig next to your repo.
-2. Copy these into your repo: `AGENTS.md`, `CLAUDE.md`, `VOCABULARY.md`, `.claude/`, `harness/`, `docs/` and one folder from `rulesets/` (with `rulesets/README.md`). If you already keep your software rules in your own standards record, skip `rulesets/` and write that record's path in the spec's `ruleset:` field.
+2. Copy these into your repo: `AGENTS.md`, `CLAUDE.md`, `VOCABULARY.md`, `BRANCHING.md`, `.claude/`, `harness/`, `.github/workflows/harness.yaml`, `docs/` and one folder from `rulesets/` (with `rulesets/README.md`). If you already keep your software rules in your own standards record, skip `rulesets/` and write that record's path in the spec's `ruleset:` field.
 3. Do not copy jig's own `README.md`, `examples/` or `setup.sh`. If you want what `setup.sh` does, run its commands yourself.
 4. **Never overwrite a file that already exists.** This matters most for `AGENTS.md`, `CLAUDE.md`, `.gitignore` and `.claude/settings.json`. Open both versions and merge them. Keep your content.
 5. Follow the jig template when you merge. Use its headings and its order, so an agent reads your file the same way it reads jig's. Keep the deny rules in `.claude/settings.json`. They stop the agent from editing approved plans.
@@ -100,9 +105,9 @@ GitHub cannot merge a template into a repo that already exists. So you copy the 
 | Process, terms, folder layout | In place |
 | Templates (spec, scope, plan, five records) and file naming | In place |
 | Slot (ties each rule to a check) | Not designed |
-| Loop scripts (`mark-done.sh`, `stop-check.sh`, `gate.sh`) | Not written |
+| Loop scripts | `approve.sh`, `mark-done.sh` and `scope-check.sh` built, with tests. `stop-check.sh` and `gate.sh` not written |
 | Install script for an existing repo (today: copy by hand) | Not written |
-| Process rules (`harness/rules.md`) | Written, not yet tied to checks |
+| Process rules (`harness/rules.md`) | Written. P-1, P-2, P-5, P-6 and P-11 tied to checks; the rest not yet |
 | `neutral` ruleset | Proposed only |
 | `lean-security` ruleset | Drafted, not yet tied to checks |
 

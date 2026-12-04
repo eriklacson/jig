@@ -1,0 +1,28 @@
+# Harness checks. Keep this file when you replace ci.yaml with your project's own checks.
+# It runs the tests for the loop scripts and checks every scope against docs/scopes/template.scope.md.
+name: Harness
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # allows a manual run from the Actions tab
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install pytest (only the harness tests need it)
+        run: python -m pip install pytest==9.0.3
+
+      - name: Harness tests (approve, mark-done, scope check)
+        run: python -m pytest -q harness/loop/tests
+
+      - name: Scope files follow the template
+        run: bash harness/loop/scope-check.sh --all
