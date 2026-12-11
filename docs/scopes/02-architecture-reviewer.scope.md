@@ -11,6 +11,7 @@ date: 2026-12-07
 
 > Source: the `architecture-validator` agent from another project, given by a person on 2026-12-07. This scope keeps its method and drops everything tied to that project.
 > CSFLite pilots it. Its own scope, `architecture-reviewer`, adopts these files.
+> The source agent is called `architecture-validator`. The person approved renaming it `architecture-reviewer` on 2026-12-11, to match the term review.
 > Drafted by the agent. A person edits it and sets `status: ready for plan`.
 
 ## 1. What this scope delivers
@@ -67,7 +68,6 @@ None. This scope adds harness files. It builds no row in a build record.
 | OI-2 | `harness/plans/CURRENT` names `01-loop-scripts`, and its plan still has 7 tasks marked `todo`. Its files sit in the old flat layout, not in `harness/plans/01-loop-scripts/`. | `approve.sh` refuses a new plan while `CURRENT` names a plan with open tasks | Approving this scope's plan |
 | OI-3 | The read-only settings for Cursor (`readonly`) and Copilot (the `tools` names) come from community examples. The official docs found so far do not confirm them. | Not yet checked against each tool's current docs | The wording of SC-2 for those two tools |
 | OI-4 | OpenCode has an open bug report that custom subagents cannot be called. It names agents set in the JSON config, not Markdown files. | Not tested | SC-8 for OpenCode |
-| OI-5 | The source agent is called `architecture-validator`. This scope renames it `architecture-reviewer`, to match the term review. | Needs the person's yes | All file names in D-1 and D-2 |
 
 Proposed text for OI-1:
 
