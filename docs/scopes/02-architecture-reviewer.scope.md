@@ -2,9 +2,9 @@
 doc: scope
 scope: 02-architecture-reviewer
 spec_outcomes: []
-status: draft
+status: ready for plan
 version: 0.1
-date: 2026-12-07
+date: 2026-12-11
 ---
 
 # Scope 02-architecture-reviewer — A read-only architecture reviewer that works in any repo and any coding tool
@@ -12,7 +12,7 @@ date: 2026-12-07
 > Source: the `architecture-validator` agent from another project, given by a person on 2026-12-07. This scope keeps its method and drops everything tied to that project.
 > CSFLite pilots it. Its own scope, `architecture-reviewer`, adopts these files.
 > The source agent is called `architecture-validator`. The person approved renaming it `architecture-reviewer` on 2026-12-11, to match the term review.
-> Drafted by the agent. A person edits it and sets `status: ready for plan`.
+> Drafted by the agent. Accepted by a person on 2026-12-11 (`status: ready for plan`).
 
 ## 1. What this scope delivers
 
@@ -58,20 +58,12 @@ None. This scope adds harness files. It builds no row in a build record.
 | NG-3 | Generated per-tool copies of the prompt | The person chose pointer files on 2026-12-07 |
 | NG-4 | A hook or gate that proves the reviewer ran | The Stop hook and gate runner are not built yet |
 | NG-5 | Other reviewers, such as a security reviewer | One reviewer first. The folder allows more later. |
-| NG-6 | Edits to `VOCABULARY.md` | Agents may not change it. A person adds the terms (OI-1). |
+| NG-6 | Edits to `VOCABULARY.md` | Done before this scope. The terms reviewer and review were added on 2026-12-11, by the agent at the person's direction. |
 
 ## 6. Open items
 
 | ID | Item | Why it is still open | What it blocks |
 |---|---|---|---|
-| OI-1 | `VOCABULARY.md` needs two new terms, **reviewer** and **review**, and two file-name rows. Proposed text is below this table. | Only a person may edit `VOCABULARY.md` | Plan approval. The plan uses both terms. |
-| OI-2 | `harness/plans/CURRENT` names `01-loop-scripts`, and its plan still has 7 tasks marked `todo`. Its files sit in the old flat layout, not in `harness/plans/01-loop-scripts/`. | `approve.sh` refuses a new plan while `CURRENT` names a plan with open tasks | Approving this scope's plan |
-| OI-3 | The read-only settings for Cursor (`readonly`) and Copilot (the `tools` names) come from community examples. The official docs found so far do not confirm them. | Not yet checked against each tool's current docs | The wording of SC-2 for those two tools |
-| OI-4 | OpenCode has an open bug report that custom subagents cannot be called. It names agents set in the JSON config, not Markdown files. | Not tested | SC-8 for OpenCode |
+| OI-1 | The read-only settings for Cursor (`readonly`) and Copilot (the `tools` names) come from community examples. The official docs found so far do not confirm them. | Not yet checked against each tool's current docs | The wording of SC-2 for those two tools. Checked against the docs during PLAN. |
+| OI-2 | OpenCode has an open bug report that custom subagents cannot be called. It names agents set in the JSON config, not Markdown files. | Not tested | SC-8 for OpenCode |
 
-Proposed text for OI-1:
-
-- Term row. **reviewer**: a read-only agent that checks a proposed change against the project's standards and records, and returns a review. It never edits files and never approves. Lives in `harness/reviewers/<name>.reviewer.md`, with one pointer file per coding tool.
-- Term row. **review**: what one reviewer run found. One file per run. Each finding has its own status. Lives in `docs/reviews/<NNNN>-<name>.review.md`.
-- File-name row. reviewer, `.md`, stub is the reviewer's name, example `architecture.reviewer.md`, folder `harness/reviewers/`.
-- File-name row. review, `.md`, stub is a four-digit number and a name, example `0001-login-routes.review.md`, folder `docs/reviews/`.
