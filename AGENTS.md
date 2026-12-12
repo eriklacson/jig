@@ -70,6 +70,10 @@ Some process rules are already tied to working checks: `harness/rules.md` marks 
 
 The tool settings in `.claude/settings.json` block the Edit and Write tools on `harness/plans/`. A shell command can still write there, but `mark-done.sh` then refuses to run, because the plan no longer matches its approval hash.
 
+The settings also block edits to secret files: `.env*`, `*.key`, `*.pem` and `*.secret`. The one exception is `.env.example`, which you may edit. Edits to `docs/` and `harness/drafts/` need no prompt. Any other edit asks first.
+
+Every file rule there is an `Edit(path)` rule. An Edit rule covers every tool that edits files, Write included. A `Write(path)` rule matches nothing, so never write one. `harness/loop/tests/test_settings.py` checks this.
+
 ## Branch naming
 
 Follow `BRANCHING.md`. In short: name every branch `<type>/<stub>`, where the type is `feat`, `doc`, `fix`, `harness` or `refactor`. The stub matches the plan or scope stub where one exists. One plan stays on one branch.
