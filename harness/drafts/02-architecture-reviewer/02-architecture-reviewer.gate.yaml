@@ -1,0 +1,12 @@
+# System-wide checks for plan 02-architecture-reviewer. Run every round.
+# gate.sh is not built yet, so run these by hand.
+gate:
+  - id: G-1
+    what: Harness tests pass
+    command: "${PYTHON:-python3} -m pytest -q harness/loop/tests"
+  - id: G-2
+    what: Every scope in jig passes the scope check
+    command: "bash harness/loop/scope-check.sh --all"
+  - id: G-3
+    what: The shared prompt still names no project and no coding tool
+    command: "bash harness/plans/02-architecture-reviewer/02-architecture-reviewer.check.sh T-1"
