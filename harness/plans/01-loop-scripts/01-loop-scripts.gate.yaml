@@ -9,4 +9,4 @@ gate:
     command: "bash harness/loop/scope-check.sh --all"
   - id: G-3
     what: No CSFLite-specific text in the carried files
-    command: "bash harness/plans/01-loop-scripts.check.sh T-7"
+    command: "bash harness/plans/01-loop-scripts/01-loop-scripts.check.sh T-7"
