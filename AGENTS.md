@@ -70,9 +70,9 @@ Some process rules are already tied to working checks: `harness/rules.md` marks 
 
 The tool settings in `.claude/settings.json` block the Edit and Write tools on `harness/plans/`. A shell command can still write there, but `mark-done.sh` then refuses to run, because the plan no longer matches its approval hash.
 
-The settings also block edits to secret files: `.env*`, `*.key`, `*.pem` and `*.secret`. The one exception is `.env.example`, which you may edit. Edits to `docs/` and `harness/drafts/` need no prompt. Any other edit asks first.
+The settings also block edits to secret files: `.env*`, `*.key`, `*.pem` and `*.secret`. The one exception is `.env.example`, which you may edit. In the default permission mode, edits to `docs/` and `harness/drafts/` need no prompt, and any other edit asks first. A mode such as `acceptEdits` skips that prompt.
 
-Every file rule there is an `Edit(path)` rule. An Edit rule covers every tool that edits files, Write included. A `Write(path)` rule matches nothing, so never write one. `harness/loop/tests/test_settings.py` checks this.
+Every rule there that names a path is an `Edit(path)` rule. An Edit rule covers every tool that edits files, Write included. A `Write(path)`, `Glob(path)` or `Grep(path)` rule matches nothing, so never write one. `harness/loop/tests/test_settings.py` checks this.
 
 ## Branch naming
 
