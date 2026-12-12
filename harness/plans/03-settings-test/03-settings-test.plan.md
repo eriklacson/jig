@@ -42,8 +42,8 @@ Do the tasks in order. A task starts only when every task it depends on is `done
 
 | ID | Task | Depends on | Check | Round limit | Status |
 |---|---|---|---|---|---|
-| T-1 | Add `test_no_path_rules_for_glob_grep` and `test_only_env_example_exception` to `harness/loop/tests/test_settings.py`. The first fails on a `Glob` or `Grep` rule with a path other than `*`, in any list. The second fails on any rule, in any list, whose path starts with `!`, except `Edit(!.env.example)` in the deny list. Leave the existing tests unchanged. | — | `bash harness/plans/03-settings-test/03-settings-test.check.sh T-1` | 3 | todo |
-| T-2 | In `AGENTS.md`, say edits outside `docs/` and drafts ask first only in the default permission mode, and write "Every rule there that names a path" in place of "Every file rule there". In `harness/README.md`, add that a leading `/` in a project rule means the folder Claude Code was started in, so start it at the repo root. | T-1 | `bash harness/plans/03-settings-test/03-settings-test.check.sh T-2` | 3 | todo |
+| T-1 | Add `test_no_path_rules_for_glob_grep` and `test_only_env_example_exception` to `harness/loop/tests/test_settings.py`. The first fails on a `Glob` or `Grep` rule with a path other than `*`, in any list. The second fails on any rule, in any list, whose path starts with `!`, except `Edit(!.env.example)` in the deny list. Leave the existing tests unchanged. | — | `bash harness/plans/03-settings-test/03-settings-test.check.sh T-1` | 3 | done |
+| T-2 | In `AGENTS.md`, say edits outside `docs/` and drafts ask first only in the default permission mode, and write "Every rule there that names a path" in place of "Every file rule there". In `harness/README.md`, add that a leading `/` in a project rule means the folder Claude Code was started in, so start it at the repo root. | T-1 | `bash harness/plans/03-settings-test/03-settings-test.check.sh T-2` | 3 | done |
 
 ## How the tasks cover the scope
 
