@@ -1,7 +1,7 @@
 ---
 plan: 02-architecture-reviewer
 scope_doc: docs/scopes/02-architecture-reviewer.scope.md
-status: draft
+status: approved
 round_limit: 3
 ---
 
