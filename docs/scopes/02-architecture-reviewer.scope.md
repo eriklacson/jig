@@ -3,8 +3,8 @@ doc: scope
 scope: 02-architecture-reviewer
 spec_outcomes: []
 status: ready for plan
-version: 0.1
-date: 2026-12-11
+version: 0.2
+date: 2026-12-12
 ---
 
 # Scope 02-architecture-reviewer — A read-only architecture reviewer that works in any repo and any coding tool
@@ -13,6 +13,7 @@ date: 2026-12-11
 > CSFLite pilots it. Its own scope, `architecture-reviewer`, adopts these files.
 > The source agent is called `architecture-validator`. The person approved renaming it `architecture-reviewer` on 2026-12-11, to match the term review.
 > Drafted by the agent. Accepted by a person on 2026-12-11 (`status: ready for plan`).
+> Version 0.2, 2026-12-12: the person approved the plan's three design decisions (saving reviews outside PLAN, running the reviewer at PLAN and VERIFY for every scope, and the "Review checklist" heading). D-1, D-5 and the open items now say so.
 
 ## 1. What this scope delivers
 
@@ -43,11 +44,11 @@ None. This scope adds harness files. It builds no row in a build record.
 
 | ID | Deliverable | Description |
 |---|---|---|
-| D-1 | Shared reviewer prompt | `harness/reviewers/architecture.reviewer.md`. The method: read the change, check it against the project's invariants, standards, records, open gaps and decisions, and report. Four finding kinds: invariant violation, standard violation, missing required element, unstandardized pattern. Two severities: block and flag. It is read-only, writes no new standard, and the caller saves its review. Holds the review format. |
+| D-1 | Shared reviewer prompt | `harness/reviewers/architecture.reviewer.md`. The method: read the change, check it against the project's invariants, standards, records, open gaps and decisions, and report. Four finding kinds: invariant violation, standard violation, missing required element, unstandardized pattern. Two severities: block and flag. It is read-only, writes no new standard, and the caller saves its review. It runs every section titled "Review checklist" in the project's ruleset or standards record. Holds the review format. |
 | D-2 | Six pointer files | `.claude/agents/architecture-reviewer.md`, `.codex/agents/architecture-reviewer.toml`, `.cursor/agents/architecture-reviewer.md`, `.gemini/agents/architecture-reviewer.md`, `.github/agents/architecture-reviewer.agent.md`, `.opencode/agents/architecture-reviewer.md`. Each holds its tool's name, description and read-only setting, and one instruction: read the shared prompt and follow it. |
 | D-3 | Reviewers README | `harness/reviewers/README.md`. What a reviewer is, how the pointers work, how to add a tool, and how to test the reviewer in each tool. |
 | D-4 | Reviews folder | `docs/reviews/README.md`. A review is saved as `docs/reviews/<NNNN>-<name>.review.md`. Each finding carries a status: Open, Fixed, Accepted or Won't Fix. A project that already keeps reviews elsewhere maps the folder in `AGENTS.md`. |
-| D-5 | Entry docs | `AGENTS.md`: call the reviewer on the draft plan at PLAN and on the change at VERIFY; save the review it returns. `README.md`: list `harness/reviewers/` and `docs/reviews/`. |
+| D-5 | Entry docs | `AGENTS.md`: for every scope, call the reviewer on the draft plan at PLAN and on the change at VERIFY, and save the review it returns. The rule that limits `docs/` changes to PLAN gains one exception: saving a review in `docs/reviews/`, or the folder `AGENTS.md` maps for reviews. `README.md`: list `harness/reviewers/`, `docs/reviews/` and the pointer folders. |
 
 ## 5. Not in this scope
 
@@ -64,6 +65,6 @@ None. This scope adds harness files. It builds no row in a build record.
 
 | ID | Item | Why it is still open | What it blocks |
 |---|---|---|---|
-| OI-1 | The read-only settings for Cursor (`readonly`) and Copilot (the `tools` names) come from community examples. The official docs found so far do not confirm them. | Not yet checked against each tool's current docs | The wording of SC-2 for those two tools. Checked against the docs during PLAN. |
-| OI-2 | OpenCode has an open bug report that custom subagents cannot be called. It names agents set in the JSON config, not Markdown files. | Not tested | SC-8 for OpenCode |
+| OI-1 | The read-only settings for Codex (`sandbox_mode = "read-only"`) and Gemini CLI (`glob` and `list_directory` in `tools`) come from guides, not official docs. The official pages could not be opened from the agent's session. Cursor and Copilot were confirmed in their official docs during PLAN. | Not yet tested | SC-8 for Codex and Gemini CLI |
+| OI-2 | OpenCode has two open bug reports. One says custom subagents set in the JSON config cannot be called. The other (anomalyco/opencode#45078) says a subagent reached through the task tool can still edit, despite `edit: deny`. | Not tested | SC-8 for OpenCode |
 

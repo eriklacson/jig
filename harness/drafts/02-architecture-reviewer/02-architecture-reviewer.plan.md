@@ -108,13 +108,12 @@ See scope §5. Also: no example review in `docs/reviews/`. A new jig project sta
 ## Decisions
 
 1. **One body line in every pointer** (agent proposal). The six pointers carry the same sentence, so the check can confirm they all point to the same prompt.
-2. **An agent may save a review in `docs/reviews/` outside PLAN** (agent proposal, needs the person's yes). `AGENTS.md` today allows `docs/` changes only during PLAN with a person present. A review is saved at VERIFY too. Without this exception, the agent could not save it.
-3. **The reviewer runs at PLAN and at VERIFY for every scope** (agent proposal). The source agent ran "proactively" when the tool chose. Fixed points are predictable in every tool. A scope with no architectural choice gets a short "conforms" review.
-4. **Project checklists sit under a heading titled "Review checklist"** (agent proposal). The reviewer needs a fixed marker to find them in a ruleset or standards record. This plan does not add the heading to `docs/template.standards.md`; a project adds it when it has a checklist.
+2. **An agent may save a review in `docs/reviews/` outside PLAN** (agent proposal, approved by the person on 2026-12-12). `AGENTS.md` today allows `docs/` changes only during PLAN with a person present. A review is saved at VERIFY too. Without this exception, the agent could not save it.
+3. **The reviewer runs at PLAN and at VERIFY for every scope** (agent proposal, approved by the person on 2026-12-12). The source agent ran "proactively" when the tool chose. Fixed points are predictable in every tool. A scope with no architectural choice gets a short "conforms" review.
+4. **Project checklists sit under a heading titled "Review checklist"** (agent proposal, approved by the person on 2026-12-12). The reviewer needs a fixed marker to find them in a ruleset or standards record. This plan does not add the heading to `docs/template.standards.md`; a project adds it when it has a checklist.
 
 ## Open items for a person
 
 | ID | Item |
 |---|---|
-| OI-1 | Approve or change Decisions 2, 3 and 4. |
-| OI-2 | The Codex and Gemini CLI settings marked unconfirmed above are tested at SC-8, not before. |
+| OI-1 | The Codex and Gemini CLI settings marked unconfirmed above are tested at SC-8, not before. |
