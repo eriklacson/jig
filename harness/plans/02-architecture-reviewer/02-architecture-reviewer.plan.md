@@ -23,10 +23,10 @@ The check script is this plan's test. It was run against the repo before approva
 
 | ID | Task | Depends on | Check | Round limit | Status |
 |---|---|---|---|---|---|
-| T-1 | Write the shared prompt `harness/reviewers/architecture.reviewer.md`, as "The shared prompt" below describes. | — | `bash harness/plans/02-architecture-reviewer/02-architecture-reviewer.check.sh T-1` | 3 | todo |
-| T-2 | Write the six pointer files, as "The pointer files" below describes. | T-1 | `bash harness/plans/02-architecture-reviewer/02-architecture-reviewer.check.sh T-2` | 3 | todo |
-| T-3 | Write `harness/reviewers/README.md` and `docs/reviews/README.md`. | T-2 | `bash harness/plans/02-architecture-reviewer/02-architecture-reviewer.check.sh T-3` | 3 | todo |
-| T-4 | Update `AGENTS.md` and `README.md`, as "Entry docs" below describes. | T-3 | `bash harness/plans/02-architecture-reviewer/02-architecture-reviewer.check.sh T-4` | 3 | todo |
+| T-1 | Write the shared prompt `harness/reviewers/architecture.reviewer.md`, as "The shared prompt" below describes. | — | `bash harness/plans/02-architecture-reviewer/02-architecture-reviewer.check.sh T-1` | 3 | done |
+| T-2 | Write the six pointer files, as "The pointer files" below describes. | T-1 | `bash harness/plans/02-architecture-reviewer/02-architecture-reviewer.check.sh T-2` | 3 | done |
+| T-3 | Write `harness/reviewers/README.md` and `docs/reviews/README.md`. | T-2 | `bash harness/plans/02-architecture-reviewer/02-architecture-reviewer.check.sh T-3` | 3 | done |
+| T-4 | Update `AGENTS.md` and `README.md`, as "Entry docs" below describes. | T-3 | `bash harness/plans/02-architecture-reviewer/02-architecture-reviewer.check.sh T-4` | 3 | done |
 
 ## The shared prompt
 

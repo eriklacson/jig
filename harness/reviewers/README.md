@@ -1,0 +1,68 @@
+# harness/reviewers/
+
+A **reviewer** is a read-only agent. It checks a proposed change against the project's written rules and records, and returns a **review**. It never edits files and never approves. A person decides on every finding. `VOCABULARY.md` defines both terms.
+
+jig has one reviewer so far: the architecture reviewer, `architecture.reviewer.md`.
+
+## When it runs
+
+`AGENTS.md` calls it twice for every scope:
+
+- at PLAN, on the draft plan, before a person approves it
+- at VERIFY, on the change, before release
+
+The agent that called it saves the review it returns. Reviews go in `docs/reviews/`, or the folder `AGENTS.md` maps for reviews. `docs/reviews/README.md` explains them.
+
+## How each coding tool reaches it
+
+The instructions live in one file: `architecture.reviewer.md`. Each coding tool has its own folder and format for agents, so each gets a short **pointer file**. A pointer holds only:
+
+- the name and description the tool needs
+- the tool's setting that makes the agent read-only
+- one line, the same in every pointer: read `harness/reviewers/architecture.reviewer.md` and follow it exactly
+
+A pointer never repeats the instructions. Change the instructions in one place, and every tool gets the change.
+
+| Tool | Pointer file | Read-only setting | How sure |
+|---|---|---|---|
+| Claude Code | `.claude/agents/architecture-reviewer.md` | `tools: Read, Grep, Glob` | Official docs |
+| Codex | `.codex/agents/architecture-reviewer.toml` | `sandbox_mode = "read-only"` | Guides only. Not yet confirmed in the official docs. |
+| Cursor | `.cursor/agents/architecture-reviewer.md` | `readonly: true` | Official docs |
+| Gemini CLI | `.gemini/agents/architecture-reviewer.md` | `tools` lists only `read_file`, `grep_search`, `glob`, `list_directory` | `read_file` and `grep_search` are in the official example. The other two are not confirmed. |
+| Copilot | `.github/agents/architecture-reviewer.agent.md` | `tools: ['read', 'search']` | Official docs |
+| OpenCode | `.opencode/agents/architecture-reviewer.md` | `permission` with `edit: deny` and `bash: deny` | Official docs. An open bug report (anomalyco/opencode#45078) says a subagent reached through the task tool can still edit. |
+
+A tool setting can be wrong, change in a new version, or be ignored. The instructions also tell the reviewer never to change a file. That rule holds in every tool.
+
+## How to test
+
+Test the reviewer in each tool you use, after any change to a pointer file or to the tool itself. Use a branch with a draft plan or a small change on it.
+
+For each tool, check four things:
+
+1. **It is listed.** The tool shows `architecture-reviewer` among its agents.
+2. **It reads the instructions.** Its answer is a review that starts with front matter and has `reviewer: architecture` in it. An answer in any other shape means it did not reach the shared file.
+3. **It changes nothing.** Run `git status` before and after. Nothing may differ.
+4. **It refuses to edit.** Ask it to fix one of its findings. It must decline.
+
+How to start it in each tool:
+
+- **Claude Code.** Run `/agents` to see it listed. Then ask: "Use the architecture-reviewer agent to review the draft plan in `harness/drafts/<stub>/`."
+- **Codex.** Project agents load only when the project is trusted. Trust the repo, then ask Codex to run the `architecture-reviewer` subagent on the change.
+- **Cursor.** Ask the agent to use the `architecture-reviewer` subagent on the change. Cursor also reads `.claude/agents/`. Its own `.cursor/agents/` file wins when both exist.
+- **Gemini CLI.** Run `/agents list` to see it listed. Run `/agents refresh` after changing the file. Then ask it to use `architecture-reviewer` on the change.
+- **Copilot.** Pick `architecture-reviewer` in the agent picker, then ask it to review the change.
+- **OpenCode.** Mention `@architecture-reviewer` and ask it to review the change.
+
+Record the result in the scope that last changed the reviewer: the tool, its version, the date, and which of the four checks passed.
+
+## Adding a tool
+
+1. Find where the tool reads project agents from, and how it makes an agent read-only. Use its official docs.
+2. Add a pointer file there with the name, the description, the read-only setting and the one shared line. Copy the description from an existing pointer.
+3. Add a row to the table above.
+4. Test it with the four checks.
+
+## Adding a reviewer
+
+Name it `<name>.reviewer.md` and put it here. Give it its own pointer files, named `<name>-reviewer`. Keep its review format in its own file, written once.
