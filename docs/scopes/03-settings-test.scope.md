@@ -2,7 +2,7 @@
 doc: scope
 scope: 03-settings-test
 spec_outcomes: []
-status: draft
+status: ready for plan
 version: 0.1
 date: 2026-12-12
 ---
@@ -11,6 +11,7 @@ date: 2026-12-12
 
 > Scope `02-permission-rules` (eriklacson/jig#8) made the file rules in `.claude/settings.json` work and added `harness/loop/tests/test_settings.py`. The independent review of the CSFLite copy (eriklacson/CSFLite#94) found that the test misses some broken settings, and that two doc sentences say more than is true.
 > The settings themselves are correct. Only the test that guards them, and the docs, change.
+> Accepted by a person in chat on 2026-12-12 (`status: ready for plan`). The agent ran `approve.sh` on their instruction.
 
 ## 1. What this scope delivers
 
