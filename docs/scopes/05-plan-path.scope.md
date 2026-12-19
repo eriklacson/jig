@@ -2,7 +2,7 @@
 doc: scope
 scope: 05-plan-path
 spec_outcomes: []
-status: draft
+status: ready for plan
 version: 0.1
 date: 2026-12-19
 ---
@@ -13,6 +13,7 @@ date: 2026-12-19
 > The allow rule `Bash(bash harness/plans/*)` lets plan check scripts run with no prompt. Its `*` matches any text, so it also matches `bash harness/plans/../loop/approve.sh <stub>`. No ask rule matches that text, so `approve.sh` runs with no prompt.
 > The finding rests on the documented matching rules. It was not confirmed in a live run.
 > The same review found that `AGENTS.md` says "Any other command asks first". That is too strong: read-only commands never ask, and in auto mode a classifier decides.
+> Accepted by a person in chat on 2026-12-19 (`status: ready for plan`). The agent ran `approve.sh` on their instruction.
 
 ## 1. What this scope delivers
 
