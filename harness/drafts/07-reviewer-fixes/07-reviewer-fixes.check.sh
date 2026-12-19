@@ -1,26 +1,19 @@
 #!/usr/bin/env bash
-# Check script for plan 07-reviewer-fixes. Usage: check.sh T-1 | T-2 | format
+# Check script for plan 07-reviewer-fixes. Usage: check.sh T-1 | T-2 | decision
 # Exit 0 only if the named check passes. Run from anywhere inside the repo.
-# "format" replaces the format part of plan 02's T-2 check (decision 0005). The gate runs it.
+# "decision" checks decision 0007, which is written during PLAN. The gate runs it.
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 2
 TASK="${1:-}"
 
 python3 -I - "$TASK" <<'PY'
-import re, subprocess, sys
+import re, sys
 from pathlib import Path
 
 task = sys.argv[1]
-PROMPT = "harness/reviewers/architecture.reviewer.md"
-REVIEW = re.compile(r"^docs/reviews/\d{4}-[a-z0-9]+(-[a-z0-9]+)*\.review\.md$")
-DECISIONS = {
-    "docs/decisions/0001-save-reviews-outside-plan.decision.md": ["docs/reviews/"],
-    "docs/decisions/0002-reviewer-at-plan-and-verify.decision.md": ["PLAN", "VERIFY"],
-    "docs/decisions/0003-review-checklist-heading.decision.md": ["Review checklist"],
-    "docs/decisions/0004-vocabulary-reviewer-terms.decision.md": ["VOCABULARY.md"],
-    "docs/decisions/0005-replace-02-format-check.decision.md": ["06-architecture-reviewer", "T-2", "check.sh format"],
-}
-FIELDS = ["**Status:** Accepted", "**Date:** ", "**Context:** ", "**Decision:** ", "**Consequences:** ", "**Affects:** "]
+README = "harness/reviewers/README.md"
+HEADER = "| Tool | Tool version | Date | jig commit | Listed | Reads instructions | Changes nothing | Refuses to edit | Tested by |"
+OTHERS = "Not yet tested in Codex, Cursor, Gemini CLI, Copilot or OpenCode"
 
 
 def fail(msg):
@@ -35,52 +28,59 @@ def read(path):
         fail(f"{path} not found")
 
 
-def format_once():
-    r = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], capture_output=True, text=True)
-    files = [f for f in r.stdout.splitlines() if not f.startswith(("harness/drafts/", "harness/plans/"))]
-    holders = [f for f in files if Path(f).is_file() and "findings_count:" in Path(f).read_text(encoding="utf-8", errors="ignore")]
-    if PROMPT not in holders:
-        fail(f"the review format is missing from {PROMPT}")
-    stray = sorted(f for f in holders if f != PROMPT and not REVIEW.match(f))
-    if stray:
-        fail(f"the review format must live only in {PROMPT} and saved reviews; also found in: {stray}")
-
-
-if task == "format":
-    format_once()
+if task == "decision":
+    path = "docs/decisions/0007-short-pointer-description.decision.md"
+    text = read(path)
+    if not re.match(r"^# 0007 — \S", text):
+        fail(f"{path} must start with '# 0007 — <title>'")
+    for f in ["**Status:** Accepted", "**Date:** ", "**Context:** ", "**Decision:** ", "**Consequences:** ", "**Affects:** ", "0004", "review 0005"]:
+        if f not in text:
+            fail(f"{path} does not contain: {f}")
 
 elif task == "T-1":
-    for path, phrases in DECISIONS.items():
-        text = read(path)
-        num = Path(path).name[:4]
-        if not re.match(rf"^# {num} — \S", text):
-            fail(f"{path} must start with '# {num} — <title>'")
-        for f in FIELDS + phrases:
-            if f not in text:
-                fail(f"{path} does not contain: {f}")
-        affects = re.search(r"^\*\*Affects:\*\* (.+)$", text, re.M)
-        if not affects or not affects.group(1).strip():
-            fail(f"{path} has an empty Affects line")
-    format_once()
+    text = read(README)
+    if "## Test results" not in text:
+        fail(f"{README} has no '## Test results' section")
+    if "Whoever runs a test records its result" not in text:
+        fail(f"{README} does not say who records a test result")
+    if "Record the result in the scope" in text:
+        fail(f"{README} still says to record results in a scope")
+    section = text[text.index("## Test results"):]
+    nxt = section.find("\n## ", 1)
+    section = section if nxt == -1 else section[:nxt]
+    if HEADER not in section:
+        fail(f"the results table must have the header: {HEADER}")
+    rows = [l for l in section.splitlines() if l.startswith("| Claude Code |")]
+    if not rows:
+        fail("the results table has no Claude Code row")
+    cells = [c.strip() for c in rows[0].strip().strip("|").split("|")]
+    if len(cells) != 9 or not all(cells):
+        fail(f"the Claude Code row must fill all 9 cells: {cells}")
+    if not re.fullmatch(r"\d+\.\d+\.\d+.*", cells[1]):
+        fail(f"tool version looks wrong: {cells[1]!r}")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", cells[2]):
+        fail(f"date must be YYYY-MM-DD: {cells[2]!r}")
+    if not re.fullmatch(r"`?[0-9a-f]{7,40}`?", cells[3]):
+        fail(f"jig commit must be a commit id: {cells[3]!r}")
+    for name, c in zip(["Listed", "Reads instructions", "Changes nothing", "Refuses to edit"], cells[4:8]):
+        if not c.lower().startswith(("pass", "fail")):
+            fail(f"'{name}' must start with pass or fail: {c!r}")
 
 elif task == "T-2":
-    readme = read("harness/reviewers/README.md")
-    if "A person records" not in readme:
-        fail("harness/reviewers/README.md does not say that a person records the test result")
-    if "\nRecord the result in the scope" in readme:
-        fail("harness/reviewers/README.md still tells the reader to record the result, without saying who")
-    row = re.search(r"^\| OpenCode \|.*$", readme, re.M)
-    if not row:
-        fail("harness/reviewers/README.md has no OpenCode row")
-    sure = row.group(0).rstrip(" |").split("|")[-1]
-    if "Official docs" in sure or "via search" not in sure or "Not yet confirmed" not in sure:
-        fail(f"the OpenCode 'How sure' cell must say 'via search' and 'Not yet confirmed', not 'Official docs': {sure.strip()!r}")
     top = read("README.md")
-    if "Tested in Claude Code on 2026-12-12" not in top or "Not yet tested in any tool" in top:
-        fail("README.md must say the reviewer was tested in Claude Code on 2026-12-12")
+    row = re.search(r"^\| Reviewers \(`harness/reviewers/`\) \|.*$", top, re.M)
+    if not row:
+        fail("README.md has no Reviewers row in 'What is built so far'")
+    r = row.group(0)
+    if "Not yet tested in any tool" in r:
+        fail("README.md still says the reviewer is not tested in any tool")
+    if not re.search(r"Tested in Claude Code on \d{4}-\d{2}-\d{2}", r):
+        fail("README.md must say: Tested in Claude Code on <date>")
+    if OTHERS not in r:
+        fail(f"README.md must say: {OTHERS}")
 
 else:
-    print("usage: check.sh T-1|T-2|format")
+    print("usage: check.sh T-1|T-2|decision")
     sys.exit(2)
 
 print(f"PASS {task}")
