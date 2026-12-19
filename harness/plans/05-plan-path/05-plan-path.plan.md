@@ -43,9 +43,9 @@ Do the tasks in order. A task starts only when every task it depends on is `done
 
 | ID | Task | Depends on | Check | Round limit | Status |
 |---|---|---|---|---|---|
-| T-1 | Add the test above to `harness/loop/tests/test_settings.py`, and its line in the module docstring. Run the file: it must fail on the current settings. | — | `bash harness/plans/05-plan-path/05-plan-path.check.sh T-1` | 3 | todo |
-| T-2 | Add `Bash(bash harness/plans/*..*)` to the end of the ask list in `.claude/settings.json`. | T-1 | `bash harness/plans/05-plan-path/05-plan-path.check.sh T-2` | 3 | todo |
-| T-3 | In `AGENTS.md`, replace "Any other command asks first." Say: other commands ask first in the default mode, except read-only ones such as `ls` and `cat`, which never ask; in auto mode a classifier decides instead; `approve.sh` always asks, even in auto mode; so does a plan's check path that contains `..`, because `..` can reach `approve.sh`. | T-2 | `bash harness/plans/05-plan-path/05-plan-path.check.sh T-3` | 3 | todo |
+| T-1 | Add the test above to `harness/loop/tests/test_settings.py`, and its line in the module docstring. Run the file: it must fail on the current settings. | — | `bash harness/plans/05-plan-path/05-plan-path.check.sh T-1` | 3 | done |
+| T-2 | Add `Bash(bash harness/plans/*..*)` to the end of the ask list in `.claude/settings.json`. | T-1 | `bash harness/plans/05-plan-path/05-plan-path.check.sh T-2` | 3 | done |
+| T-3 | In `AGENTS.md`, replace "Any other command asks first." Say: other commands ask first in the default mode, except read-only ones such as `ls` and `cat`, which never ask; in auto mode a classifier decides instead; `approve.sh` always asks, even in auto mode; so does a plan's check path that contains `..`, because `..` can reach `approve.sh`. | T-2 | `bash harness/plans/05-plan-path/05-plan-path.check.sh T-3` | 3 | done |
 
 ## How the tasks cover the scope
 
