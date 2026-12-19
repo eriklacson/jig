@@ -10,7 +10,7 @@ round_limit: 3
 > The agent drafts this plan as `harness/drafts/06-architecture-reviewer/06-architecture-reviewer.plan.md`, with `06-architecture-reviewer.check.sh` and `06-architecture-reviewer.gate.yaml` beside it in the same folder.
 > A person approves it by running `harness/loop/approve.sh 06-architecture-reviewer`, which moves the folder to `harness/plans/06-architecture-reviewer/`.
 > After approval only the Status column changes, and only `mark-done.sh` changes it.
-> Renumbered from `02-architecture-reviewer` on 2026-12-19, because jig `main` gave 02 and 03 to other scopes. Plan 02 was approved and built on its own branch, which never merged. This draft replaces it and needs approving again. The work is already built, so each task's check should pass at its first run.
+> Renumbered from `02-architecture-reviewer` on 2026-12-19, because jig `main` gave 02 and 03 to other scopes. Plan 02 was approved and built on its own branch, which never merged. This draft replaces it and needs approving again. The work is already built, so each task's check passes before approval. "Tests run first" shows each check failing on a tree without the work.
 
 ## What this plan delivers
 
@@ -68,7 +68,7 @@ The prompt's own read-only rule is the backstop wherever a tool's setting is wro
 
 ## Tests run first
 
-Under its old stub, on 2026-12-12, each task's check was run before anything was built. Every task failed, as it must:
+The checks in this draft were run on 2026-12-19 against jig `main` at `bf8a1df`, which has no reviewer files. Every task failed, as it must:
 
 ```
 FAIL T-1: harness/reviewers/architecture.reviewer.md not found
@@ -77,7 +77,9 @@ FAIL T-3: docs/reviews/README.md not found
 FAIL T-4: AGENTS.md does not contain: harness/reviewers/architecture.reviewer.md
 ```
 
-The work was then built and each task marked done. This redraft carries the built work, so the checks now pass before approval. That is expected, and it is why the 2026-12-12 run above is the evidence that the checks can fail.
+The format part of T-2 was also tested on its own. With the reviewer files present, a planted file `docs/reviews/notes.md` holding the review format line made T-2 fail. Saved reviews named `<NNNN>-<name>.review.md` pass.
+
+On this branch the work is already built, carried from plan 02, so all four checks pass before approval.
 
 One change from plan 02: the T-2 check now allows the review format line in saved reviews under `docs/reviews/`. Plan 02's check failed as soon as review 0001 was saved (review 0001, F-1). The pointer-file tests in T-2 are unchanged.
 
@@ -102,7 +104,7 @@ jig itself has no ruleset. The process rules in `harness/rules.md` apply.
 |---|---|
 | P-1 A task is done only when its check passes | `mark-done.sh` |
 | P-2 An approved plan changes only in its status column | `mark-done.sh` against the approval hash |
-| P-10 File names follow `<stub>.<type>.<extension>` | The shared prompt is `architecture.reviewer.md`, a type added to `VOCABULARY.md` on 2026-12-11. Pointer files keep the names their tools require, like `CLAUDE.md`. |
+| P-10 File names follow `<stub>.<type>.<extension>` | The shared prompt is `architecture.reviewer.md`, a type added to `VOCABULARY.md` on 2026-12-11 (`docs/decisions/0006-vocabulary-reviewer-terms.decision.md`). Pointer files keep the names their tools require, like `CLAUDE.md`. |
 
 ## Not in this plan
 
@@ -110,11 +112,11 @@ See scope §5. Also: no example review in `docs/reviews/`. A new jig project sta
 
 ## Decisions
 
-1. **One body line in every pointer** (agent proposal). The six pointers carry the same sentence, so the check can confirm they all point to the same prompt.
-2. **An agent may save a review in `docs/reviews/` outside PLAN** (agent proposal, approved by the person on 2026-12-12). `AGENTS.md` today allows `docs/` changes only during PLAN with a person present. A review is saved at VERIFY too. Without this exception, the agent could not save it.
-3. **The reviewer runs at PLAN and at VERIFY for every scope** (agent proposal, approved by the person on 2026-12-12). The source agent ran "proactively" when the tool chose. Fixed points are predictable in every tool. A scope with no architectural choice gets a short "conforms" review.
-4. **Project checklists sit under a heading titled "Review checklist"** (agent proposal, approved by the person on 2026-12-12). The reviewer needs a fixed marker to find them in a ruleset or standards record. This plan does not add the heading to `docs/template.standards.md`; a project adds it when it has a checklist.
-5. **Renumber to 06 and fix the T-2 format check before re-approval** (person, 2026-12-19). See the note at the top and "Tests run first". Decision record `docs/decisions/0001-renumber-architecture-reviewer.decision.md` records it.
+1. **One body line in every pointer** (agent proposal, accepted by the person on 2026-12-19). Recorded in `docs/decisions/0002-one-pointer-line.decision.md`. The six pointers carry the same sentence, so the check can confirm they all point to the same prompt.
+2. **An agent may save a review in `docs/reviews/` outside PLAN** (agent proposal, approved by the person on 2026-12-12). Recorded in `docs/decisions/0003-save-reviews-outside-plan.decision.md`. `AGENTS.md` today allows `docs/` changes only during PLAN with a person present. A review is saved at VERIFY too. Without this exception, the agent could not save it.
+3. **The reviewer runs at PLAN and at VERIFY for every scope** (agent proposal, approved by the person on 2026-12-12). Recorded in `docs/decisions/0004-reviewer-at-plan-and-verify.decision.md`. The source agent ran "proactively" when the tool chose. Fixed points are predictable in every tool. A scope with no architectural choice gets a short "conforms" review.
+4. **Project checklists sit under a heading titled "Review checklist"** (agent proposal, approved by the person on 2026-12-12). Recorded in `docs/decisions/0005-review-checklist-heading.decision.md`. The reviewer needs a fixed marker to find them in a ruleset or standards record. This plan does not add the heading to `docs/template.standards.md`; a project adds it when it has a checklist.
+5. **Renumber to 06** (person, 2026-12-19) **and fix the T-2 format check before re-approval** (agent proposal, accepted by the person on 2026-12-19). See the note at the top and "Tests run first". Decision record `docs/decisions/0001-renumber-architecture-reviewer.decision.md` records it.
 
 ## Open items for a person
 
