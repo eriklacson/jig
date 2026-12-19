@@ -1,0 +1,8 @@
+# 0001 — Renumber the architecture reviewer scopes to 06 and 07
+
+**Status:** Accepted
+**Date:** 2026-12-19
+**Context:** The architecture reviewer was built on branch `harness/02-architecture-reviewer`, as scope and plan `02-architecture-reviewer`, approved and built on 2026-12-12. Its follow-up was drafted as `03-reviewer-fixes`. Neither branch merged. Meanwhile jig `main` merged other scopes numbered `02` to `05`. Two scopes now shared each of the numbers 02 and 03. Review 0001 (F-1) also found that plan 02's T-2 check fails as soon as a review is saved.
+**Decision:** The person directed, on 2026-12-19, that the work be renumbered. Scope `02-architecture-reviewer` becomes `06-architecture-reviewer`, on branch `harness/06-architecture-reviewer`, rebuilt from `main`. Scope `03-reviewer-fixes` becomes `07-reviewer-fixes`, on branch `harness/07-reviewer-fixes`. Plan 06 is a new draft and is approved again. Plan 02's approval is not carried over. In the redraft, the T-2 check allows the review format line in saved reviews under `docs/reviews/`. Its pointer-file tests are unchanged.
+**Consequences:** Plan 06 needs a person's approval before its tasks can be marked done. The built work is carried over, so its checks pass at their first run. The evidence that they could fail is plan 02's run on 2026-12-12, recorded in plan 06. Reviews 0001 and 0002 keep their old stub names, because a saved review is never edited. Scope 07 no longer needs its replacement format check, because the fix is in plan 06. The old branches stay on GitHub until a person deletes them.
+**Affects:** scope and plan `06-architecture-reviewer` (was `02-architecture-reviewer`); scope `07-reviewer-fixes` (was `03-reviewer-fixes`); review 0001 F-1
