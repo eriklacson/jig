@@ -2,7 +2,7 @@
 doc: scope
 scope: 04-bash-rules
 spec_outcomes: []
-status: draft
+status: ready for plan
 version: 0.1
 date: 2026-12-19
 ---
@@ -12,6 +12,7 @@ date: 2026-12-19
 > Scopes `02-permission-rules` and `03-settings-test` applied least access to the file rules. The shell rules still pre-approve whole programs: `Bash(poetry *)`, `Bash(npm *)`, `Bash(npx *)`, `Bash(pytest *)` and `Bash(python *)`. With those, the agent can run any Python or Node code, and write any file, with no prompt.
 > Per the permissions docs, a shell rule only decides whether Claude Code asks first. It does not limit what the command does. The docs name the sandbox for real enforcement.
 > Three decisions by a person on 2026-12-19: jig's allow list holds only jig's own commands; `approve.sh` gets an `ask` rule; the sandbox waits for its own scope.
+> Accepted by a person in chat on 2026-12-19 (`status: ready for plan`). The agent ran `approve.sh` on their instruction.
 
 ## 1. What this scope delivers
 
