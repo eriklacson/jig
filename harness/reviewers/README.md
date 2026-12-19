@@ -25,12 +25,12 @@ A pointer never repeats the instructions. Change the instructions in one place, 
 
 | Tool | Pointer file | Read-only setting | How sure |
 |---|---|---|---|
-| Claude Code | `.claude/agents/architecture-reviewer.md` | `tools: Read, Grep, Glob` | Official docs |
+| Claude Code | `.claude/agents/architecture-reviewer.md` | `tools: Read, Grep, Glob` | Official docs, read directly |
 | Codex | `.codex/agents/architecture-reviewer.toml` | `sandbox_mode = "read-only"` | Guides only. Not yet confirmed in the official docs. |
-| Cursor | `.cursor/agents/architecture-reviewer.md` | `readonly: true` | Official docs |
+| Cursor | `.cursor/agents/architecture-reviewer.md` | `readonly: true` | Official docs, via search |
 | Gemini CLI | `.gemini/agents/architecture-reviewer.md` | `tools` lists only `read_file`, `grep_search`, `glob`, `list_directory` | `read_file` and `grep_search` are in the official example. The other two are not confirmed. |
-| Copilot | `.github/agents/architecture-reviewer.agent.md` | `tools: ['read', 'search']` | Official docs |
-| OpenCode | `.opencode/agents/architecture-reviewer.md` | `permission` with `edit: deny` and `bash: deny` | Official docs. An open bug report (anomalyco/opencode#45078) says a subagent reached through the task tool can still edit. |
+| Copilot | `.github/agents/architecture-reviewer.agent.md` | `tools: ['read', 'search']` | Official alias table, via search |
+| OpenCode | `.opencode/agents/architecture-reviewer.md` | `permission` with `edit: deny` and `bash: deny` | Docs pattern, via search. Not yet confirmed. An open bug report (anomalyco/opencode#45078) says a subagent reached through the task tool can still edit. |
 
 A tool setting can be wrong, change in a new version, or be ignored. The instructions also tell the reviewer never to change a file. That rule holds in every tool.
 
