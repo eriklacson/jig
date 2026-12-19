@@ -1,0 +1,3 @@
+# Approval hash. The plan hash ignores the Status column.
+38685b04429ec337e6f650a99e70b14f063305c30c23a4effef7eca551320c14  06-architecture-reviewer.plan.md
+a3f3229f92ca170868128c1c5abe2f4f897365a47a97df68acd7cc56e17ce44a  06-architecture-reviewer.check.sh
