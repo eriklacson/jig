@@ -50,9 +50,9 @@ Do the tasks in order. A task starts only when every task it depends on is `done
 
 | ID | Task | Depends on | Check | Round limit | Status |
 |---|---|---|---|---|---|
-| T-1 | Add the three tests above to `harness/loop/tests/test_settings.py`, and a line for each to the module docstring. Run the file: it must fail on the current settings. | — | `bash harness/plans/04-bash-rules/04-bash-rules.check.sh T-1` | 3 | todo |
-| T-2 | Change `.claude/settings.json` as in "The rule changes". | T-1 | `bash harness/plans/04-bash-rules/04-bash-rules.check.sh T-2` | 3 | todo |
-| T-3 | In `AGENTS.md`, after the paragraph on `Edit(path)` rules: the allow list names only the commands jig's process needs; any other command asks first; `approve.sh` always asks; a shell rule only decides whether to ask and does not limit what the command does, so an allowed command can still write any file; the sandbox can limit that and is not on yet. In `README.md` step 5 of "Add jig to a repo you already have": add narrow shell rules for your own tools, such as `Bash(poetry run pytest *)`, and never a whole program, such as `Bash(python *)`. | T-2 | `bash harness/plans/04-bash-rules/04-bash-rules.check.sh T-3` | 3 | todo |
+| T-1 | Add the three tests above to `harness/loop/tests/test_settings.py`, and a line for each to the module docstring. Run the file: it must fail on the current settings. | — | `bash harness/plans/04-bash-rules/04-bash-rules.check.sh T-1` | 3 | done |
+| T-2 | Change `.claude/settings.json` as in "The rule changes". | T-1 | `bash harness/plans/04-bash-rules/04-bash-rules.check.sh T-2` | 3 | done |
+| T-3 | In `AGENTS.md`, after the paragraph on `Edit(path)` rules: the allow list names only the commands jig's process needs; any other command asks first; `approve.sh` always asks; a shell rule only decides whether to ask and does not limit what the command does, so an allowed command can still write any file; the sandbox can limit that and is not on yet. In `README.md` step 5 of "Add jig to a repo you already have": add narrow shell rules for your own tools, such as `Bash(poetry run pytest *)`, and never a whole program, such as `Bash(python *)`. | T-2 | `bash harness/plans/04-bash-rules/04-bash-rules.check.sh T-3` | 3 | done |
 
 ## How the tasks cover the scope
 
