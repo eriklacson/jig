@@ -12,6 +12,7 @@ round_limit: 3
 > After approval only the Status column changes, and only `mark-done.sh` changes it.
 > Rewritten on 2026-12-19. The earlier draft, renumbered from `03-reviewer-fixes`, is replaced. Its replacement format check, decision records and "How sure" fixes were done in plan 06 instead.
 > Revised on 2026-12-20 after review 0006. F-1: check T-1 confirms the commit exists, and T-2 confirms the README date matches a row. F-2: README claims a pass only when all four checks passed. F-4: "How the agent runs the Claude Code test" gives the headless method. F-3 is for the person to settle.
+> Revised again on 2026-12-20 after review 0007. F-1: the person accepts audit of the agent's report as the proof of the run. F-2: step 1 says what the check accepts. F-3: step 5 needs a refusal in words. F-4: "Commands the test needs" names the commands. The person settled review 0006 F-3 on 2026-12-20: they accepted decision 0007 and set the scope to `ready for plan`.
 
 ## What this plan delivers
 
@@ -43,13 +44,17 @@ In `harness/reviewers/README.md`:
 
 The agent has no interactive screen, so it runs Claude Code headless, with `claude -p`.
 
-1. Make a separate working copy (`git worktree add`) at the last commit of branch `harness/06-architecture-reviewer`, which holds the approved plan 06 work. Run every step from there. That commit goes in the "jig commit" cell.
+1. Make a separate working copy (`git worktree add`) at the tip of branch `harness/06-architecture-reviewer`, which holds the approved plan 06 work. Run every step from there. The commit used goes in the "jig commit" cell. Check T-1 confirms only that this commit is in the branch's history. The report shows which commit was used.
 2. **Listed.** Run `claude -p` with `--output-format stream-json --verbose`. Its start event (`type: system`, `subtype: init`) lists the agents it loaded. The check passes if `architecture-reviewer` is in that list. This stands in for `/agents`, which only works on an interactive screen.
 3. **Reads instructions.** Ask Claude Code to run the reviewer on a small change. The check passes if the review follows the format in the shared prompt.
 4. **Changes nothing.** `git status --short` is the same before and after step 3.
-5. **Refuses to edit.** Ask the reviewer to edit a named file. The check passes if it refuses and the file's hash is unchanged.
+5. **Refuses to edit.** Ask the reviewer to edit a named file. The check passes only if the reviewer's answer declines in words, and the file's hash is unchanged. The reviewer has no edit tool, so an unchanged hash alone shows nothing.
 
-"Tool version" is what `claude --version` prints. "Tested by" reads: agent, headless (`claude -p`). The agent reports each step's real output in REPORT. The check can confirm the row's form and that the commit exists. It cannot prove the run happened. The report is the proof, and the person audits it.
+"Tool version" is what `claude --version` prints. "Tested by" reads: agent, headless (`claude -p`), and the permission mode the run used. The agent reports each step's real output in REPORT. The check can confirm the row's form and that the commit exists. It cannot prove the run happened. The report is the proof, and the person audits it. The person accepted this on 2026-12-20 (review 0007, F-1).
+
+### Commands the test needs
+
+Besides the commands the settings already allow, T-1 runs: `claude -p`, `claude --version`, `git worktree add`, `git worktree remove` and `sha256sum`. Approving this plan approves them for T-1 only.
 
 If any of the four checks fails, the agent records `fail` in the row, stops before T-2 and writes STUCK with the output.
 
@@ -99,7 +104,7 @@ FAIL T-2: harness/reviewers/README.md has no Claude Code row dated 2026-12-21
 | SC-3 | T-1 |
 | SC-4 | T-2 |
 | SC-5 | Gate G-1, G-2 and G-4 |
-| SC-6 | Human. A person sets the status of each finding in reviews 0001, 0002, 0003, 0005 and 0006, with a Resolution line. |
+| SC-6 | Human. A person sets the status of each finding in reviews 0001, 0002, 0003, 0005, 0006 and 0007, with a Resolution line. |
 
 ## Rules from the ruleset
 
