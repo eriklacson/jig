@@ -1,7 +1,7 @@
 ---
 plan: 07-reviewer-fixes
 scope_doc: docs/scopes/07-reviewer-fixes.scope.md
-status: draft
+status: approved
 round_limit: 3
 ---
 
