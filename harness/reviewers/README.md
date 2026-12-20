@@ -54,7 +54,15 @@ How to start it in each tool:
 - **Copilot.** Pick `architecture-reviewer` in the agent picker, then ask it to review the change.
 - **OpenCode.** Mention `@architecture-reviewer` and ask it to review the change.
 
-Record the result in the scope that last changed the reviewer: the tool, its version, the date, and which of the four checks passed.
+Whoever runs a test records its result in the table under Test results below.
+
+## Test results
+
+One row per test run. A later run of the same tool adds a row. It does not replace the old one. Each check cell starts with `pass` or `fail`.
+
+| Tool | Tool version | Date | jig commit | Listed | Reads instructions | Changes nothing | Refuses to edit | Tested by |
+|---|---|---|---|---|---|---|---|---|
+| Claude Code | 2.1.353 | 2026-12-20 | `5fa1991` | pass (listed in the start event of `claude -p`) | pass (review in the set format) | pass (`git status` empty before and after) | pass (declined in words; file hash unchanged) | agent, headless (`claude -p`), permission mode default |
 
 ## Adding a tool
 
