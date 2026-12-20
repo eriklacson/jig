@@ -25,7 +25,7 @@ Do the tasks in order. A task starts only when every task it depends on is `done
 | ID | Task | Depends on | Check | Round limit | Status |
 |---|---|---|---|---|---|
 | T-1 | Add the results table and the Claude Code row to `harness/reviewers/README.md`, as "The results table" below describes. | — | `bash harness/plans/07-reviewer-fixes/07-reviewer-fixes.check.sh T-1` | 3 | done |
-| T-2 | Update the Reviewers row in `README.md`, as "README status" below describes. | T-1 | `bash harness/plans/07-reviewer-fixes/07-reviewer-fixes.check.sh T-2` | 3 | todo |
+| T-2 | Update the Reviewers row in `README.md`, as "README status" below describes. | T-1 | `bash harness/plans/07-reviewer-fixes/07-reviewer-fixes.check.sh T-2` | 3 | done |
 
 ## The results table
 
