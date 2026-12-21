@@ -20,10 +20,10 @@ Every scope goes through the same six stages.
 | Stage | What happens | Who decides it is done |
 |---|---|---|
 | READ | You load the files above, the scope in `docs/scopes/`, and the build records it covers. | You |
-| PLAN | You draft `harness/drafts/<stub>/<stub>.plan.md` (the tasks in order), `<stub>.check.sh` (the check for each task) and `<stub>.gate.yaml`, in one folder. | You draft them |
+| PLAN | You draft `harness/drafts/<stub>/<stub>.plan.md` (the tasks in order), `<stub>.check.sh` (the check for each task) and `<stub>.gate.yaml`, in one folder. Before a person approves it, you run the architecture reviewer on the draft plan and save its review. | You draft them |
 | APPROVE | A person runs `harness/loop/approve.sh <stub>`. It checks the plan's scope, moves `harness/drafts/<stub>/` to `harness/plans/<stub>/`, writes the approval hash and sets `CURRENT`. From then on, you cannot edit those files. | A person |
 | IMPLEMENT | You work through the tasks in order. | The checks |
-| VERIFY | Each task's check runs. You report its real output. | The checks |
+| VERIFY | Each task's check runs. You report its real output. You run the architecture reviewer on the change and save its review. | The checks |
 | REPORT | A person audits the rows the scope covered, compares them with the build records, and approves the release. | A person |
 
 Start in plan mode if your tool has one. Never skip PLAN. Never start IMPLEMENT before a person approves the plan.
@@ -48,13 +48,24 @@ If a task reaches its round limit, stop. The log records `BUDGET`. Report how fa
 
 Always report the check's real output, not your summary of it.
 
+## Reviewers
+
+A reviewer is a read-only agent that checks a proposed change against the project's rules and records, and returns a review. It never edits files and never approves. A person decides on every finding.
+
+The architecture reviewer runs twice for every scope: on the draft plan at PLAN, and on the change at VERIFY. Its instructions are `harness/reviewers/architecture.reviewer.md`. Your tool reaches it through its own pointer file, listed in `harness/reviewers/README.md`.
+
+- Give it the change itself: the draft plan, the diff or the branch. Not a description of the change.
+- Save the review it returns, unchanged, at the path its front matter names. Do not edit or shorten it.
+- Report its verdict and findings to the person. Do not act on a finding until the person decides.
+- If your tool cannot start it as a separate agent, say so in your report. Do not review your own work in its place.
+
 ## What you must never change
 
 - Anything in `harness/plans/`. Only `mark-done.sh` changes a plan's status column.
 - Any check, or any check result. A check you can edit proves nothing.
 - A test after its hash is taken.
 - The log, except through the harness scripts.
-- Anything in `docs/`, except during PLAN with a person present.
+- Anything in `docs/`, except during PLAN with a person present. One exception: you save a reviewer's review, unchanged, in `docs/reviews/` (or the folder this file maps for reviews) at any stage.
 - `VOCABULARY.md`.
 
 ## Where the rules come from
