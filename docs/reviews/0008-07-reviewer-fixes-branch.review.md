@@ -17,7 +17,7 @@ The verdict is findings: three `flag` findings and no `block`. The most importan
 |---|---|---|---|---|
 | F-1 | standard_violation | flag | Fixed | Reviews 0006 and 0007 still show every finding Open, with no Resolution line. The person's acceptances appear only in agent-written text in the scope and decision 0007. |
 | F-2 | standard_violation | flag | Accepted | `docs/` was changed during PLAN (scope v0.5, decision 0007). Nothing in the change records that a person was present, as `AGENTS.md` requires. |
-| F-3 | unstandardized_pattern | flag | Open | The Claude Code row lists the reviewer by a `claude -p` start event. The shared "How to test" section still says to use `/agents`, and no rule covers the stand-in. |
+| F-3 | unstandardized_pattern | flag | Fixed | The Claude Code row lists the reviewer by a `claude -p` start event. The shared "How to test" section still says to use `/agents`, and no rule covers the stand-in. |
 
 ## Findings
 
@@ -43,7 +43,8 @@ The verdict is findings: three `flag` findings and no `block`. The most importan
 
 ### F-3 — unstandardized_pattern — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: `harness/reviewers/README.md`, "How to test", now gives the headless method for Claude Code. Fixed at the person's direction without a plan. Set by the person on 2026-12-21.
 - Location: `/home/user/jig/harness/reviewers/README.md` line 50 (Claude Code: "Run `/agents` to see it listed."), and line 65 (Claude Code row, "Listed" cell: "listed in the start event of `claude -p`"). `/home/user/jig/harness/plans/07-reviewer-fixes/07-reviewer-fixes.plan.md` lines 45 to 48 ("This stands in for `/agents`").
 - Decision: The Claude Code row was tested with a headless `claude -p` start event, not with `/agents`. The shared "How to test" section still gives `/agents` as the method, so the two records disagree.
 - Rule checked: `harness/reviewers/README.md`, "How to test", step 1 and the Claude Code bullet (line 50). No rule covers a headless stand-in for a documented test step. The plan describes the stand-in, but the shared section does not.

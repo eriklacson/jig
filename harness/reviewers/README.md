@@ -48,6 +48,7 @@ For each tool, check four things:
 How to start it in each tool:
 
 - **Claude Code.** Run `/agents` to see it listed. Then ask: "Use the architecture-reviewer agent to review the draft plan in `harness/drafts/<stub>/`."
+  - **Headless, with no interactive screen.** `/agents` needs one. Run `claude -p "Reply OK." --output-format stream-json --verbose` instead. The first event with `"subtype": "init"` lists the loaded agents under `agents`. Check 1 passes if `architecture-reviewer` is in it. Run checks 2 to 4 with `claude -p` too, and say "headless" in the Tested by cell.
 - **Codex.** Project agents load only when the project is trusted. Trust the repo, then ask Codex to run the `architecture-reviewer` subagent on the change.
 - **Cursor.** Ask the agent to use the `architecture-reviewer` subagent on the change. Cursor also reads `.claude/agents/`. Its own `.cursor/agents/` file wins when both exist.
 - **Gemini CLI.** Run `/agents list` to see it listed. Run `/agents refresh` after changing the file. Then ask it to use `architecture-reviewer` on the change.
