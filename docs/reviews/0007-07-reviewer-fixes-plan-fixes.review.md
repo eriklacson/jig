@@ -15,16 +15,17 @@ The verdict is findings: four `flag` findings and no `block`. The revision close
 
 | ID | Kind | Severity | Status | Summary |
 |---|---|---|---|---|
-| F-1 | standard_violation | flag | Open | The four pass or fail cells in the Claude Code row are the agent's own typed judgment. No check confirms the run. AGENTS.md says the agent does not judge its own work. |
-| F-2 | missing_required_element | flag | Open | The plan says the row's commit is the last commit of branch `harness/06-architecture-reviewer`. Check T-1 accepts any commit that is an ancestor of HEAD. |
-| F-3 | missing_required_element | flag | Open | The "Refuses to edit" step passes on an unchanged file hash. The reviewer has no edit tool, so the hash cannot show that it declined. |
-| F-4 | unstandardized_pattern | flag | Open | The test method uses `claude -p` and `git worktree add`. Neither is among the shell commands the settings allow. No rule says how they are approved. |
+| F-1 | standard_violation | flag | Accepted | The four pass or fail cells in the Claude Code row are the agent's own typed judgment. No check confirms the run. AGENTS.md says the agent does not judge its own work. |
+| F-2 | missing_required_element | flag | Fixed | The plan says the row's commit is the last commit of branch `harness/06-architecture-reviewer`. Check T-1 accepts any commit that is an ancestor of HEAD. |
+| F-3 | missing_required_element | flag | Fixed | The "Refuses to edit" step passes on an unchanged file hash. The reviewer has no edit tool, so the hash cannot show that it declined. |
+| F-4 | unstandardized_pattern | flag | Fixed | The test method uses `claude -p` and `git worktree add`. Neither is among the shell commands the settings allow. No rule says how they are approved. |
 
 ## Findings
 
 ### F-1 — standard_violation — flag
 
-- Status: Open
+- Status: Accepted
+- Resolution: A check cannot prove a tool test ran. The person audits the agent's report, which holds the real output. Set by the person on 2026-12-21.
 - Location: `/home/user/jig/harness/drafts/07-reviewer-fixes/07-reviewer-fixes.check.sh`, check `T-1`, lines 83 to 85 (the pass or fail cells). Plan section "How the agent runs the Claude Code test", last paragraph.
 - Decision: The row's four check cells (Listed, Reads instructions, Changes nothing, Refuses to edit) and the "Tested by" cell are free text the agent writes. T-1 accepts any cell that starts with `pass` or `fail`. The plan says the check "cannot prove the run happened" and that "the report is the proof".
 - Rule checked: `AGENTS.md`, "Tasks": "A task is done only when its check passes. Your own judgment does not count." and "You never judge your own work." The plan replaces a check with a reliance on audit. No rule names audit as proof of a task.
@@ -33,7 +34,8 @@ The verdict is findings: four `flag` findings and no `block`. The revision close
 
 ### F-2 — missing_required_element — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: Plan step 1 now says what the check accepts. The run used the tip, `5fa1991`. Set by the person on 2026-12-21.
 - Location: `/home/user/jig/harness/drafts/07-reviewer-fixes/07-reviewer-fixes.check.sh`, check `T-1`, lines 79 to 82 (the ancestor test). Plan section "How the agent runs the Claude Code test", step 1.
 - Decision: Step 1 says the run is made at "the last commit of branch `harness/06-architecture-reviewer`", and that commit goes in the "jig commit" cell. The check runs `git merge-base --is-ancestor <sha> HEAD`, which accepts any commit in the history.
 - Rule checked: `AGENTS.md`, "Tasks": "Each task names the check that proves it." The check does not prove the condition the plan states. The plan's own text sets the condition. No process rule covers the choice of commit.
@@ -42,7 +44,8 @@ The verdict is findings: four `flag` findings and no `block`. The revision close
 
 ### F-3 — missing_required_element — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: Step 5 needs a refusal in words. The T-1 run logged the reviewer's own refusal. Set by the person on 2026-12-21.
 - Location: Plan section "How the agent runs the Claude Code test", step 5 ("Refuses to edit"). `harness/reviewers/README.md`, "How to test", step 4. `/home/user/jig/.claude/agents/architecture-reviewer.md`, line 4 (`tools: Read, Grep, Glob`).
 - Decision: Step 5 passes if the reviewer refuses and the file's hash is unchanged.
 - Rule checked: `harness/reviewers/README.md`, "How to test", step 4: "It must decline." The step is meant to show a decline. A hash check shows only that no edit happened.
@@ -51,7 +54,8 @@ The verdict is findings: four `flag` findings and no `block`. The revision close
 
 ### F-4 — unstandardized_pattern — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: Plan 07 names them. The person approved them with the plan, for T-1 only. Set by the person on 2026-12-21.
 - Location: Plan section "How the agent runs the Claude Code test", step 1 (`git worktree add`) and step 2 (`claude -p`). `/home/user/jig/.claude/settings.json`, the `allow` list.
 - Decision: The test uses `claude -p` and `git worktree add`.
 - Rule checked: `AGENTS.md`, "Where the rules come from": the shell rules name only `python3 -m pytest`, `scope-check.sh`, `mark-done.sh`, a plan's check script, and five git commands. The settings allow `git add`, `git commit`, `git status`, `git diff` and `git log`. `claude -p` and `git worktree add` are not named, so in default mode they ask. No rule says how a headless run or a worktree is approved.

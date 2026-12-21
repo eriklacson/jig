@@ -15,15 +15,16 @@ The verdict is findings: three `flag` findings and no `block`. The most importan
 
 | ID | Kind | Severity | Status | Summary |
 |---|---|---|---|---|
-| F-1 | standard_violation | flag | Open | Reviews 0006 and 0007 still show every finding Open, with no Resolution line. The person's acceptances appear only in agent-written text in the scope and decision 0007. |
-| F-2 | standard_violation | flag | Open | `docs/` was changed during PLAN (scope v0.5, decision 0007). Nothing in the change records that a person was present, as `AGENTS.md` requires. |
+| F-1 | standard_violation | flag | Fixed | Reviews 0006 and 0007 still show every finding Open, with no Resolution line. The person's acceptances appear only in agent-written text in the scope and decision 0007. |
+| F-2 | standard_violation | flag | Accepted | `docs/` was changed during PLAN (scope v0.5, decision 0007). Nothing in the change records that a person was present, as `AGENTS.md` requires. |
 | F-3 | unstandardized_pattern | flag | Open | The Claude Code row lists the reviewer by a `claude -p` start event. The shared "How to test" section still says to use `/agents`, and no rule covers the stand-in. |
 
 ## Findings
 
 ### F-1 — standard_violation — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: The person set the statuses in reviews 0001 to 0008 on 2026-12-21. Set by the person on 2026-12-21.
 - Location: `/home/user/jig/docs/reviews/0007-07-reviewer-fixes-plan-fixes.review.md` lines 27, 36, 45 and 54 (each finding's Status line). `/home/user/jig/docs/reviews/0006-07-reviewer-fixes-plan.review.md` lines 29, 38, 47 and 56. `/home/user/jig/docs/scopes/07-reviewer-fixes.scope.md` lines 15 and 39. `/home/user/jig/harness/plans/07-reviewer-fixes/07-reviewer-fixes.plan.md` line 15.
 - Decision: The scope's version 0.5 note and the plan's revision note say the person accepted review 0007 F-1 (audit of the agent's report as proof) and settled review 0006 F-3. Both review files still show `Status: Open` and have no Resolution line.
 - Rule checked: `docs/reviews/README.md`, "Who writes what", row "Decide": a person sets each finding's status and adds a Resolution line. "Finding status": a finding is settled by its own status, not by a statement elsewhere. Scope SC-6 (line 39) says the same. The rule is not marked MUST.
@@ -32,7 +33,8 @@ The verdict is findings: three `flag` findings and no `block`. The most importan
 
 ### F-2 — standard_violation — flag
 
-- Status: Open
+- Status: Accepted
+- Resolution: The person was present when the scope and decision 0007 were written. Same confirmation as review 0006, F-3. Set by the person on 2026-12-21.
 - Location: `/home/user/jig/docs/scopes/07-reviewer-fixes.scope.md` lines 14 to 16 (version 0.4 and 0.5 notes, and "Drafted by the agent"). `/home/user/jig/docs/decisions/0007-short-pointer-description.decision.md` line 6 ("The person accepted this on 2026-12-19"). `/home/user/jig/harness/plans/07-reviewer-fixes/07-reviewer-fixes.plan.md` line 71 ("written during PLAN, with the person present").
 - Decision: The scope and decision 0007 are `docs/` files written during PLAN. Their text says a person was present and agreed. The record does not show that presence beyond the agent's own statements.
 - Rule checked: `AGENTS.md`, "What you must never change": `docs/` may change only during PLAN with a person present. The rule is not marked MUST. Review 0006 F-3 raised the same point. The scope still reads `status: ready for plan` in its frontmatter, which a person set. Nothing else in the change records the presence.

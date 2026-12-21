@@ -17,16 +17,17 @@ Note on method: this session had no shell tool. I could not run the check script
 
 | ID | Kind | Severity | Status | Summary |
 |---|---|---|---|---|
-| F-1 | standard_violation | flag | Open | Check T-1 accepts any commit id, any date and any pass or fail text. It cannot show that the Claude Code row came from a real run. |
-| F-2 | unstandardized_pattern | flag | Open | Check T-1 accepts a Claude Code row where every check says `fail`. Check T-2 then lets README say "Tested in Claude Code". No rule defines what counts as tested. |
-| F-3 | standard_violation | flag | Open | Scope and decision 0007 were written in `docs/` during PLAN. Decision 0007 says the person accepted it. No file records that a person was present or accepted. |
-| F-4 | missing_required_element | flag | Open | The plan's method for the Claude Code row (`claude -p`) does not say how "It is listed" is shown. How to test step 1 asks for `/agents`. The plan also does not say how a run on the branch 06 commit is made while T-1 edits sit on the plan 07 branch. |
+| F-1 | standard_violation | flag | Fixed | Check T-1 accepts any commit id, any date and any pass or fail text. It cannot show that the Claude Code row came from a real run. |
+| F-2 | unstandardized_pattern | flag | Fixed | Check T-1 accepts a Claude Code row where every check says `fail`. Check T-2 then lets README say "Tested in Claude Code". No rule defines what counts as tested. |
+| F-3 | standard_violation | flag | Accepted | Scope and decision 0007 were written in `docs/` during PLAN. Decision 0007 says the person accepted it. No file records that a person was present or accepted. |
+| F-4 | missing_required_element | flag | Fixed | The plan's method for the Claude Code row (`claude -p`) does not say how "It is listed" is shown. How to test step 1 asks for `/agents`. The plan also does not say how a run on the branch 06 commit is made while T-1 edits sit on the plan 07 branch. |
 
 ## Findings
 
 ### F-1 — standard_violation — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: T-1 now checks that the commit is in the branch's history. T-2 checks that the README date matches a row. The rest is accepted in review 0007, F-1. Set by the person on 2026-12-21.
 - Location: `harness/drafts/07-reviewer-fixes/07-reviewer-fixes.check.sh`, check `T-1` (cells 1 to 3 of the Claude Code row, and the commit regex). Plan task T-1 and section "The results table", last bullet.
 - Decision: Task T-1 proves that the Claude Code row exists and is well formed. The plan says the row must come from a fresh run of the four checks, on the commit of branch `harness/06-architecture-reviewer`.
 - Rule checked: `AGENTS.md`, "Tasks": "Each task names the check that proves it" and "A task is done only when its check passes." The check does not prove the run. It checks only that the commit is hex text (`[0-9a-f]{7,40}`), without checking that the commit exists. It does not check that the commit is on branch 06. It does not check that the date matches the one T-2 writes into README. The plan's own test on a throwaway copy with sample text passed all three checks, which shows the check accepts text, not a run.
@@ -35,7 +36,8 @@ Note on method: this session had no shell tool. I could not run the check script
 
 ### F-2 — unstandardized_pattern — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: README says "all four checks passed". T-2 fails unless a matching row passed all four. Set by the person on 2026-12-21.
 - Location: Check `T-1`, the four check columns (`Listed`, `Reads instructions`, `Changes nothing`, `Refuses to edit`). Check `T-2` and plan section "README status".
 - Decision: The check accepts `fail` in every check column. README's new sentence, "Tested in Claude Code on <date>", does not depend on any result. Scope SC-4 says the reviewer "was tested in Claude Code". It does not say it passed.
 - Rule checked: No rule covers this. `harness/reviewers/README.md`, "How to test", says what to check. It does not say what result counts as "tested" or what README may claim. `AGENTS.md` says "Always report the check's real output," which is about the check, not the README wording.
@@ -44,7 +46,8 @@ Note on method: this session had no shell tool. I could not run the check script
 
 ### F-3 — standard_violation — flag
 
-- Status: Open
+- Status: Accepted
+- Resolution: The person was present when the scope and decision 0007 were written, and accepted decision 0007 on 2026-12-19. Set by the person on 2026-12-21.
 - Location: `docs/scopes/07-reviewer-fixes.scope.md` (frontmatter `status: draft`, "Drafted by the agent"). `docs/decisions/0007-short-pointer-description.decision.md`, `**Status:** Accepted` and the sentence "The person accepted this on 2026-12-19." Plan section "Decision 0007" and "Rules from the ruleset", last row.
 - Decision: The agent wrote the scope and decision 0007 in `docs/` during PLAN. The decision says a person accepted it. The plan says the decision was written "with the person present".
 - Rule checked: `AGENTS.md`, "What you must never change": "Anything in `docs/`, except during PLAN with a person present." Nothing in the files shows that a person was present or accepted the decision. The decision's own claim is written by the agent.
@@ -53,7 +56,8 @@ Note on method: this session had no shell tool. I could not run the check script
 
 ### F-4 — missing_required_element — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: Plan 07, "How the agent runs the Claude Code test". Set by the person on 2026-12-21.
 - Location: Plan task T-1 and section "The results table", last bullet ("Tested by: the agent, through `claude -p`").
 - Decision: The Claude Code row is produced with `claude -p`, a headless command.
 - Rule checked: `harness/reviewers/README.md`, "How to test", step 1 ("It is listed") and "How to start it in each tool", which says for Claude Code: "Run `/agents` to see it listed." The plan does not say how step 1 is shown without the interactive `/agents` view. It also does not say how the run is made on the commit of branch `harness/06-architecture-reviewer` while the T-1 edits are on the plan 07 branch (for example, a separate worktree). No rule covers the method, but the plan leaves out the step the readme requires.

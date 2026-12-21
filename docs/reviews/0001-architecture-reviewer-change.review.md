@@ -15,17 +15,18 @@ There are five findings, all `flag`. The most important is that check T-2 will f
 
 | ID | Kind | Severity | Status | Summary |
 |---|---|---|---|---|
-| F-1 | standard_violation | flag | Open | Check T-2 fails as soon as a review is saved in `docs/reviews/`, but task T-2 is already marked `done` |
-| F-2 | standard_violation | flag | Open | The plan's Decisions 2 to 4 change `AGENTS.md` process rules, but they are only in the plan and scope. None is in `docs/decisions/` |
-| F-3 | standard_violation | flag | Open | `VOCABULARY.md` was edited, and `AGENTS.md` forbids that. The only record is a note in the scope |
-| F-4 | standard_violation | flag | Open | `harness/reviewers/README.md` says to write test results into a scope at release. `AGENTS.md` forbids `docs/` edits outside PLAN |
-| F-5 | unstandardized_pattern | flag | Open | `harness/reviewers/README.md` says OpenCode's read-only setting comes from "Official docs". The scope and plan say it is unconfirmed |
+| F-1 | standard_violation | flag | Fixed | Check T-2 fails as soon as a review is saved in `docs/reviews/`, but task T-2 is already marked `done` |
+| F-2 | standard_violation | flag | Fixed | The plan's Decisions 2 to 4 change `AGENTS.md` process rules, but they are only in the plan and scope. None is in `docs/decisions/` |
+| F-3 | standard_violation | flag | Fixed | `VOCABULARY.md` was edited, and `AGENTS.md` forbids that. The only record is a note in the scope |
+| F-4 | standard_violation | flag | Fixed | `harness/reviewers/README.md` says to write test results into a scope at release. `AGENTS.md` forbids `docs/` edits outside PLAN |
+| F-5 | unstandardized_pattern | flag | Fixed | `harness/reviewers/README.md` says OpenCode's read-only setting comes from "Official docs". The scope and plan say it is unconfirmed |
 
 ## Findings
 
 ### F-1 — standard_violation — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: Plan 06's T-2 check allows saved reviews in `docs/reviews/`. A planted stray file still fails it. Set by the person on 2026-12-21.
 - Location: `harness/plans/02-architecture-reviewer/02-architecture-reviewer.check.sh`, task T-2, lines 58–60 and 98–100. The rule that causes it is in `AGENTS.md`, the "VERIFY" row and the "Reviewers" section.
 - Decision: T-2 searches every tracked and untracked file outside `harness/drafts/` and `harness/plans/` for the text `findings_count:`. It passes only if the prompt is the only file that contains it. Every saved review must contain that line in its front matter. `docs/reviews/` is not in `.gitignore`. So the first review saved under the new `AGENTS.md` rule makes T-2 fail. That includes this review.
 - Rule checked: P-1 in `harness/rules.md`: "A task is done only when its check passes." T-2 is marked `done`. Once this review is saved, a rerun of T-2 fails. The plan's status column then contradicts its own check. SC-3 in the scope asks that the review *format* be written in one place. Saved reviews are instances of that format, not copies of it. The check cannot tell the two apart.
@@ -34,7 +35,8 @@ There are five findings, all `flag`. The most important is that check T-2 will f
 
 ### F-2 — standard_violation — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: Recorded as decisions 0002 to 0006 in `docs/decisions/`. Set by the person on 2026-12-21.
 - Location: `harness/plans/02-architecture-reviewer/02-architecture-reviewer.plan.md`, "Decisions", items 2–4 (lines 111–113). Also `docs/scopes/02-architecture-reviewer.scope.md`, the version 0.2 note.
 - Decision: Three process decisions are recorded only in the plan and the scope. They are: saving reviews in `docs/` outside PLAN, running the reviewer at PLAN and VERIFY for every scope, and the "Review checklist" heading. Each was approved by the person on 2026-12-12. Each one adds a new claim to `AGENTS.md` or to the reviewer prompt.
 - Rule checked: `docs/decisions/README.md` says: "Every project decision is recorded here... This folder is the only place decisions are kept." It lists "You choose an architecture pattern" as a reason to write a decision record. `docs/decisions/` holds no decision records. The core rule asks that a change to `AGENTS.md` back each new claim with a written rule, a decision record, or code. Here the backing is the plan text and the person's approval noted there, with no decision record.
@@ -43,7 +45,8 @@ There are five findings, all `flag`. The most important is that check T-2 will f
 
 ### F-3 — standard_violation — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: The person directed the edit. Decision 0006 records it. Set by the person on 2026-12-21.
 - Location: `VOCABULARY.md` lines 25–26, 50–51 and 64 (commit ce5f72c). Also `docs/scopes/02-architecture-reviewer.scope.md`, NG-6.
 - Decision: The agent added the terms reviewer and review, two file-name rows, and a line about "check" versus "review".
 - Rule checked: The list "What you must never change" in `AGENTS.md` includes `VOCABULARY.md`, with no exception. Scope NG-6 says the edit was made "by the agent at the person's direction" on 2026-12-11. No decision record backs it.
@@ -52,7 +55,8 @@ There are five findings, all `flag`. The most important is that check T-2 will f
 
 ### F-4 — standard_violation — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: Plan 07 T-1 replaced it with a results table in `harness/reviewers/README.md`. Set by the person on 2026-12-21.
 - Location: `harness/reviewers/README.md` line 65: "Record the result in the scope that last changed the reviewer: the tool, its version, the date, and which of the four checks passed."
 - Decision: Tool test results (SC-7 and SC-8) are to be written into a scope file in `docs/scopes/`. Those tests run at release approval.
 - Rule checked: `AGENTS.md`, "What you must never change": "Anything in `docs/`, except during PLAN with a person present." The only new exception is for saving reviews in `docs/reviews/`. A scope edit at release is not covered. If the person makes the edit, it is allowed. The README does not say who records the result.
@@ -61,7 +65,8 @@ There are five findings, all `flag`. The most important is that check T-2 will f
 
 ### F-5 — unstandardized_pattern — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: The cell now says "Docs pattern, via search. Not yet confirmed." (plan 06). Set by the person on 2026-12-21.
 - Location: `harness/reviewers/README.md` line 33, the OpenCode row, "How sure" column.
 - Decision: The README says OpenCode's `permission` setting comes from "Official docs".
 - Rule checked: The finding kind `unstandardized_pattern` includes "a document states an open item as settled". Scope OI-1 says only Cursor and Copilot were confirmed in official docs during PLAN. Scope OI-2 lists OpenCode as not tested. The plan's pointer table gives OpenCode's source as "Docs pattern, via search".
