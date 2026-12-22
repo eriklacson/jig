@@ -16,13 +16,14 @@ The verdict is findings: one `flag` and no `block`. The pointer files do not say
 
 | ID | Kind | Severity | Status | Summary |
 |---|---|---|---|---|
-| F-1 | standard_violation | flag | Open | The six pointer descriptions drop the qualifier "when the change makes an architectural choice" that plan 06 says they carry. |
+| F-1 | standard_violation | flag | Accepted | The six pointer descriptions drop the qualifier "when the change makes an architectural choice" that plan 06 says they carry. |
 
 ## Findings
 
 ### F-1 — standard_violation — flag
 
-- Status: Open
+- Status: Accepted
+- Resolution: The shorter wording stays. See decision 0007. Set by the person on 2026-12-21.
 - Location: the `description:` line (or `description =` in the Codex file) in `/home/user/jig/.claude/agents/architecture-reviewer.md` (line 3), `/home/user/jig/.cursor/agents/architecture-reviewer.md` (line 3), `/home/user/jig/.gemini/agents/architecture-reviewer.md` (line 3), `/home/user/jig/.github/agents/architecture-reviewer.agent.md` (line 3), `/home/user/jig/.opencode/agents/architecture-reviewer.md` (line 2) and `/home/user/jig/.codex/agents/architecture-reviewer.toml` (line 2). Plan 06, section "The pointer files", paragraph beginning "The description says:".
 - Decision: Each pointer's description reads "Use it on a draft plan before a person approves it, and on the change before release." The plan says the description should read "use it on a draft plan before approval and on a change before release, when the change makes an architectural choice." The phrase "when the change makes an architectural choice" is missing from all six.
 - Rule checked: Plan 06, "The pointer files", which is approved. Scope `docs/scopes/06-architecture-reviewer.scope.md` D-2 requires each pointer to hold "its tool's name, description and read-only setting", and does not spell out the description. So the scope is met and the plan's wording is not. No rule in `harness/rules.md`, `AGENTS.md` or `docs/decisions/` covers pointer wording. The plan's own check T-2 tests only the body line, the read-only setting and the absence of repeated text, so no check fails on this.

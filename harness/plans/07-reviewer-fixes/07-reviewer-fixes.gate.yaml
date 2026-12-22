@@ -1,0 +1,15 @@
+# System-wide checks for plan 07-reviewer-fixes. Run every round.
+# gate.sh is not built yet, so run these by hand.
+gate:
+  - id: G-1
+    what: Harness tests pass
+    command: "${PYTHON:-python3} -m pytest -q harness/loop/tests"
+  - id: G-2
+    what: Every scope in jig passes the scope check
+    command: "bash harness/loop/scope-check.sh --all"
+  - id: G-3
+    what: Decision 0007 is in place
+    command: "bash harness/plans/07-reviewer-fixes/07-reviewer-fixes.check.sh decision"
+  - id: G-4
+    what: Plan 06's checks still pass (prompt, pointers and format, READMEs, entry docs)
+    command: "for t in T-1 T-2 T-3 T-4; do bash harness/plans/06-architecture-reviewer/06-architecture-reviewer.check.sh $t || exit 1; done"

@@ -111,7 +111,7 @@ You need `python3` 3.10 or later for the harness scripts. They use the standard 
 | Slot (ties each rule to a check) | Not designed |
 | Loop scripts | `approve.sh`, `mark-done.sh` and `scope-check.sh` built, with tests. `stop-check.sh` and `gate.sh` not written |
 | Install script for an existing repo (today: copy by hand) | Not written |
-| Reviewers (`harness/reviewers/`) | The architecture reviewer is written, with pointer files for Claude Code, Codex, Cursor, Gemini CLI, Copilot and OpenCode. Not yet tested in any tool. |
+| Reviewers (`harness/reviewers/`) | The architecture reviewer is written, with pointer files for Claude Code, Codex, Cursor, Gemini CLI, Copilot and OpenCode. Tested in Claude Code on 2026-12-20: all four checks passed (see `harness/reviewers/README.md`). Not yet tested in Codex, Cursor, Gemini CLI, Copilot or OpenCode. |
 | Process rules (`harness/rules.md`) | Written. P-1, P-2, P-5, P-6 and P-11 tied to checks; the rest not yet |
 | `neutral` ruleset | Proposed only |
 | `lean-security` ruleset | Drafted, not yet tied to checks |

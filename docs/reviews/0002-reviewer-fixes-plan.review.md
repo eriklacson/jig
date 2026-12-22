@@ -15,17 +15,18 @@ There are five findings, all `flag`. The most important: the scope's "Checked by
 
 | ID | Kind | Severity | Status | Summary |
 |---|---|---|---|---|
-| F-1 | standard_violation | flag | Open | Scope SC-1 to SC-5 name plan checks T-1, T-2 and T-3. The plan has only T-1 and T-2, and gives them different jobs |
-| F-2 | standard_violation | flag | Open | T-1 writes five files in `docs/decisions/` during IMPLEMENT. `AGENTS.md` allows `docs/` edits only during PLAN with a person present |
-| F-3 | unstandardized_pattern | flag | Open | `README.md` is to say the reviewer was "Tested in Claude Code on 2026-12-12". No recorded test result backs this |
-| F-4 | unstandardized_pattern | flag | Open | The scope's note says the person's choice about test results is in "(OI-1)". The scope's OI-1 is about merge order |
-| F-5 | unstandardized_pattern | flag | Open | Only the format part of plan 02's T-2 check is replaced. Nothing reruns its pointer-file checks any more |
+| F-1 | standard_violation | flag | Fixed | Scope SC-1 to SC-5 name plan checks T-1, T-2 and T-3. The plan has only T-1 and T-2, and gives them different jobs |
+| F-2 | standard_violation | flag | Fixed | T-1 writes five files in `docs/decisions/` during IMPLEMENT. `AGENTS.md` allows `docs/` edits only during PLAN with a person present |
+| F-3 | unstandardized_pattern | flag | Fixed | `README.md` is to say the reviewer was "Tested in Claude Code on 2026-12-12". No recorded test result backs this |
+| F-4 | unstandardized_pattern | flag | Fixed | The scope's note says the person's choice about test results is in "(OI-1)". The scope's OI-1 is about merge order |
+| F-5 | unstandardized_pattern | flag | Fixed | Only the format part of plan 02's T-2 check is replaced. Nothing reruns its pointer-file checks any more |
 
 ## Findings
 
 ### F-1 — standard_violation — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: Plan 03 was replaced by plan 07. Its coverage table maps every criterion to a task or gate. Set by the person on 2026-12-21.
 - Location: `docs/scopes/03-reviewer-fixes.scope.md` §3, "Checked by" column of SC-1 to SC-5. Compare with `harness/drafts/03-reviewer-fixes/03-reviewer-fixes.plan.md`, "Tasks" and "How the tasks cover the scope".
 - Decision: The scope says SC-1 is checked by "Plan check T-1", SC-2 by "Plan check T-2", and SC-3, SC-4 and SC-5 by "Plan check T-3". The plan has no T-3. In the plan, T-1 checks the decision records (SC-2), and T-2 checks the READMEs (SC-3 to SC-5). The format check (SC-1) is the `format` argument, which runs as gate G-3 and inside T-1. The plan's coverage table is right about its own tasks. The scope is out of step with it.
 - Rule checked: P-6 in `harness/rules.md`: "Every success criterion can be checked by a command, or is marked `human`." `scope-check.sh` (V-5) only tests that the cell is not empty, so it passes. But the command the scope names for SC-3 to SC-5 does not exist, and the command it names for SC-2 checks something else. P-4 in `harness/rules.md` (every task links to the scope criteria it covers) is `unbuilt`, so no check catches this.
@@ -34,7 +35,8 @@ There are five findings, all `flag`. The most important: the scope's "Checked by
 
 ### F-2 — standard_violation — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: Decisions 0002 to 0007 were written during PLAN. Set by the person on 2026-12-21.
 - Location: Plan task T-1, and the plan's "Rules from the ruleset" row "Files in `docs/` change only during PLAN with a person present".
 - Decision: T-1 has the agent write five decision records in `docs/decisions/` during IMPLEMENT. The plan justifies this by listing the files in the plan, "as plan `01-loop-scripts` did for its `docs/` change".
 - Rule checked: `AGENTS.md`, "What you must never change": "Anything in `docs/`, except during PLAN with a person present." The only written exception is saving a review in `docs/reviews/`. No rule or decision record says that listing a `docs/` file in an approved plan allows the agent to write it in IMPLEMENT. Plan 01's row is one plan's own reading, not a rule. Using it as the basis here turns one case into a general rule. Review 0001's F-4 raised the same class of problem, and this scope exists to settle it.
@@ -43,7 +45,8 @@ There are five findings, all `flag`. The most important: the scope's "Checked by
 
 ### F-3 — unstandardized_pattern — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: Plan 07 records a real run (Claude Code row, 2026-12-20). Check T-2 ties the README line to that row. Set by the person on 2026-12-21.
 - Location: Scope SC-5 and D-4. Plan "README fixes", third bullet. Check script T-2, lines 78–80.
 - Decision: `README.md` is to state "Tested in Claude Code on 2026-12-12."
 - Rule checked: There is no rule ID. The finding kind `unstandardized_pattern` covers "a document states an open item as settled". Scope `02-architecture-reviewer` SC-7 (the Claude Code test) is a `human` check that plan 02 places "at release approval". No file records its result. A search of the repo finds no tool, version, date or list of which of the four checks in `harness/reviewers/README.md` passed. This scope's own D-3 adds the rule that "a person records each tool's result in the scope that last changed the reviewer". The README claim comes before any such record exists. The T-2 check also tests only the first half of SC-5. It does not test that `README.md` says the other five tools are not yet tested. It tests only that the old "Not yet tested in any tool" text is gone.
@@ -52,7 +55,8 @@ There are five findings, all `flag`. The most important: the scope's "Checked by
 
 ### F-4 — unstandardized_pattern — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: Scope 07 was rewritten (version 0.3). Set by the person on 2026-12-21.
 - Location: `docs/scopes/03-reviewer-fixes.scope.md` line 14: "The person chose to record each tool's test result in the scope (OI-1)."
 - Decision: The note cites OI-1 as the place this choice is recorded. The scope's only open item, OI-1, is about merge order (this branch starts from `harness/02-architecture-reviewer`). It says nothing about test results.
 - Rule checked: No rule covers cross-references inside a scope. The core rule in the reviewer instructions asks that a new claim be backed by a written rule, a decision record or code. This claim cites a source that does not hold it.
@@ -61,7 +65,8 @@ There are five findings, all `flag`. The most important: the scope's "Checked by
 
 ### F-5 — unstandardized_pattern — flag
 
-- Status: Open
+- Status: Fixed
+- Resolution: Plan 07 gate G-4 reruns plan 06's checks T-1 to T-4. Set by the person on 2026-12-21.
 - Location: Plan "The replacement format check (D-1)". Planned decision `0005-replace-02-format-check.decision.md`. Gate `03-reviewer-fixes.gate.yaml`, G-3 and G-4.
 - Decision: Decision 0005 replaces only the format part of plan 02's T-2 check. Plan 02's T-2 check also tests each pointer file: that its read-only setting is present, that no write tool is listed, that it is at most 25 lines, and that it does not repeat the prompt. Once a review is saved, plan 02's T-2 check fails at the format step on every run, after the pointer tests. That makes it useless as a rerun. This plan's gate reruns plan 02's T-1 (G-4), but no gate or check reruns the pointer tests.
 - Rule checked: No rule covers what must be kept when a check from an approved plan is partly replaced. Decision 0005 is the right vehicle under `AGENTS.md` "Changing scope" and `docs/decisions/README.md`. The plan's description of it does not say that the pointer tests stop being run.
